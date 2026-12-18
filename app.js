@@ -366,6 +366,12 @@
 
   function renderTimeline() {
     const container = document.getElementById("timelineView");
+    if (nycMap) {
+      try {
+        nycMap.remove();
+      } catch (_) {}
+      nycMap = null;
+    }
 
     const dayBlocksHtml = DATA.days
       .map((day) => {
@@ -656,17 +662,27 @@
     document.getElementById("timelineView").classList.toggle("hidden", tabName !== "timeline");
     document.getElementById("checklistView").classList.toggle("hidden", tabName !== "checklist");
     renderDateStrip();
-    if (tabName === "timeline" && nycMap) {
-      requestAnimationFrame(() => {
-        nycMap.invalidateSize();
-        const activeZoomBtn = document.querySelector(".map-zoom-btn.active");
-        const scope = activeZoomBtn ? activeZoomBtn.dataset.zoom : "manhattan";
-        if (typeof nycMap._fitScope === "function") {
-          nycMap._fitScope(scope);
-        }
-      });
+    if (tabName === "days") {
+      renderDays();
+    } else if (tabName === "timeline") {
+      if (!nycMap) {
+        initNycMap();
+      }
+      if (nycMap) {
+        requestAnimationFrame(() => {
+          nycMap.invalidateSize();
+          const activeZoomBtn = document.querySelector(".map-zoom-btn.active");
+          const scope = activeZoomBtn ? activeZoomBtn.dataset.zoom : "manhattan";
+          if (typeof nycMap._fitScope === "function") {
+            nycMap._fitScope(scope);
+          }
+        });
+      }
+    } else if (tabName === "checklist") {
+      renderChecklist();
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
+    syncStickyDateStrip();
   }
 
   function renderAll() {
