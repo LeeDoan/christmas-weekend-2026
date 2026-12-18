@@ -45,8 +45,8 @@ window.ITINERARY_DATA = {
           fromCity: "New York JFK (Term 4) · 9:10 AM",
           to: "MCO",
           toCity: "Orlando (Term B) · 12:13 PM",
-          timeNote: "Departs 9:10 AM from JFK Term 4 (3h 03m nonstop)",
-          status: "On Time · Same morning as Dang parents"
+          timeNote: "Departs 9:10 AM from JFK Term 4 (3h 03m nonstop) · Kim Chi, Huong & Loc",
+          status: "On Time · Same flight for Huong, Loc & Kim Chi"
         }
       ]
     },
@@ -380,7 +380,7 @@ window.ITINERARY_DATA = {
       energyBoxes: 1,
       sensoryLevel: "Early Departure",
       weatherHint: "37°F · Morning Chill",
-      summary: "Mom and Liz's parents fly home together on the 9:00 AM morning flight.",
+      summary: "Kim Chi Ton, Huong Ton, and Loc Dang fly home together on Delta DL 2019 (JFK Term 4 at 9:10 AM → MCO Term B at 12:13 PM).",
       events: [
         {
           id: "mon-prep",
@@ -389,12 +389,12 @@ window.ITINERARY_DATA = {
           durationMins: 90,
           category: "transit",
           title: "Morning Airport Departure Prep",
-          meta: "MON DEC 28 · 7:00 AM · TO JFK",
-          location: "JFK Airport",
-          mapsUrl: "https://maps.google.com/?q=JFK+International+Airport,+Queens,+NY",
-          description: "Mom can head to Liz & David's beforehand or travel directly with Liz's parents to JFK. Carry-on only.",
+          meta: "MON DEC 28 · 7:00 AM · TO JFK TERM 4",
+          location: "53 Lispenard St → JFK Term 4",
+          mapsUrl: "https://maps.google.com/?q=JFK+Terminal+4,+Queens,+NY",
+          description: "Kim Chi Ton can head to 53 Lispenard St beforehand or travel directly with Huong Ton & Loc Dang to JFK Terminal 4. Carry-on only.",
           participants: ["mom", "loc", "huong"],
-          tips: ["Carry-on only — no checked bag drop needed"]
+          tips: ["Carry-on only — no checked bag drop needed", "Arrive at JFK Terminal 4 by ~7:45 AM"]
         },
         {
           id: "mon-flight",
@@ -403,13 +403,17 @@ window.ITINERARY_DATA = {
           durationMins: 183,
           category: "flight",
           flightId: "mom-flight",
-          title: "Mom & Dang Parents Fly Home (DL 2019 · JFK → MCO)",
-          meta: "MON DEC 28 · 9:10 AM · JFK TERM 4 → MCO",
-          location: "JFK Term 4 → Orlando (MCO)",
-          description: "Mom (Kim Chi Ton, Delta DL 2019, Airbus A321neo, Conf GVVL23) departs JFK Terminal 4 at 9:10 AM and arrives MCO Terminal B at 12:13 PM.",
+          title: "Kim Chi, Huong & Loc Fly Home (DL 2019 · JFK → MCO)",
+          meta: "MON DEC 28 · 9:10 AM · JFK TERM 4 → MCO TERM B",
+          location: "JFK Term 4 → MCO Term B",
+          description: "Delta DL 2019 (Airbus A321neo, 3h 03m nonstop, Conf GVVL23): Kim Chi Ton, Huong Ton, and Loc Dang depart JFK Terminal 4 at 9:10 AM and arrive Orlando (MCO) Terminal B at 12:13 PM.",
           badge: "GVVL23",
           participants: ["mom", "loc", "huong"],
-          tips: ["Delta DL 2019 · Conf GVVL23", "SkyMiles #9292837102 · Carry-on only"]
+          tips: [
+            "Delta DL 2019 · Airbus A321neo · 3h 03m nonstop",
+            "Departs JFK Term 4 at 9:10 AM · Arrives MCO Term B at 12:13 PM",
+            "Kim Chi Conf: GVVL23 · SkyMiles #9292837102 · Carry-on only"
+          ]
         }
       ]
     }
