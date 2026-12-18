@@ -128,7 +128,7 @@ window.ITINERARY_DATA = {
       energyLevel: 90,
       sensoryLevel: "Linden-Aware Pacing",
       weatherHint: "38°F · Clear & Brisk",
-      summary: "Main family celebration! Christmas Morning at 301 W 53rd with the whole crew, followed by RiseNYC and Dim Sum.",
+      summary: "Main family celebration! Christmas Morning at 301 W 53rd with the whole crew, followed by RiseNYC and lunch at Szechuan Mountain House.",
       events: [
         {
           id: "sat-bear",
@@ -176,14 +176,14 @@ window.ITINERARY_DATA = {
           id: "sat-dimsum",
           time: "2:30 PM",
           category: "dining",
-          title: "Late Lunch · Dim Sum",
-          meta: "SAT DEC 26 · 2:30 PM · MIDTOWN / CHINATOWN",
-          location: "Dim Sum Spot (TBD)",
-          mapsUrl: "https://maps.google.com/?q=Dim+Sum+Midtown+Manhattan",
-          description: "Family-style late lunch after RiseNYC. Ideal for sharing plates across a big group.",
-          badge: "Spot TBD",
+          title: "Late Lunch · Szechuan Mountain House",
+          meta: "SAT DEC 26 · 2:30 PM · HELL'S KITCHEN",
+          location: "353 W 46th St (Proposed)",
+          mapsUrl: "https://maps.google.com/?q=Szechuan+Mountain+House+353+W+46th+St,+New+York,+NY+10036",
+          description: "Proposed family-style Sichuan lunch at Szechuan Mountain House (353 W 46th St, Restaurant Row) — a quick 5-minute walk from RiseNYC.",
+          badge: "Proposed",
           participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "dangParents", "wilson"],
-          tips: ["Consider Dim Sum Palace (W 46th/56th) for quick walkability, or Chinatown if taking cabs"]
+          tips: ["353 W 46th St (between 8th & 9th Ave, ~5 min walk from RiseNYC)", "Reserve a large table for 9 (or check walk-in wait for 2:30 PM)"]
         },
         {
           id: "sat-hang",
@@ -317,7 +317,7 @@ window.ITINERARY_DATA = {
     { id: "home", label: "301 W 53rd", sub: "Home Base", x: 110, y: 80, days: ["FRI 25", "SAT 26"] },
     { id: "park", label: "Central Park", sub: "Bear Walk", x: 205, y: 40, days: ["SAT 26"] },
     { id: "tsq", label: "Times Square", sub: "RiseNYC", x: 120, y: 145, days: ["SAT 26"] },
-    { id: "dimsum", label: "Dim Sum", sub: "Late Lunch", x: 215, y: 155, days: ["SAT 26"] },
+    { id: "dimsum", label: "Mountain House", sub: "Sat Lunch", x: 215, y: 155, days: ["SAT 26"] },
     { id: "astor", label: "Astor Place", sub: "Blue Man", x: 165, y: 215, days: ["SUN 27"] },
     { id: "airports", label: "LGA / JFK", sub: "Flights", x: 300, y: 115, days: ["FRI 25", "SUN 27", "MON 28"] }
   ],
@@ -327,7 +327,7 @@ window.ITINERARY_DATA = {
     { id: "c3", text: "Wrap & stage gifts under tree for Boxing Day Christmas Morning", cat: "Hosting", done: false },
     { id: "c4", text: "Prep Linden-friendly quiet corner & snacks for Sat morning", cat: "Hosting", done: false },
     { id: "c5", text: "Book RiseNYC timed tickets for Sat Dec 26 (1:00 PM)", cat: "Tickets", done: false },
-    { id: "c6", text: "Pick & reserve Dim Sum spot for Sat Dec 26 (2:30 PM)", cat: "Dining", done: false },
+    { id: "c6", text: "Reserve Szechuan Mountain House (353 W 46th St) for Sat Dec 26 (2:30 PM)", cat: "Dining", done: false },
     { id: "c7", text: "Confirm Bearacles care plan for Sun Dec 27 departure", cat: "Bear", done: false },
     { id: "c8", text: "Confirm Mom's Sunday morning drop-off (9:30 AM at Liz & David's)", cat: "Logistics", done: false }
   ]
