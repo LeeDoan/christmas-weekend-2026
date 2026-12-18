@@ -7,18 +7,18 @@ window.ITINERARY_DATA = {
     mapsUrl: "https://maps.google.com/?q=301+W+53rd+St,+New+York,+NY+10019"
   },
   participants: [
-    { id: "lee", name: "Lee Doan", initials: "L", color: "#38bdf8", role: "Host" },
-    { id: "ryan", name: "Ryan Doan", initials: "R", color: "#818cf8", role: "Host" },
-    { id: "kathy", name: "Kathy Doan", initials: "K", color: "#c084fc", role: "Sister" },
-    { id: "mom", name: "Kim Chi Ton (Mom)", initials: "M", color: "#f472b6", role: "Guest of Honor" },
-    { id: "bear", name: "Bearacles", initials: "B", color: "#fb923c", role: "Good Boy" },
-    { id: "liz", name: "Elizabeth Dang", initials: "E", color: "#34d399", role: "Cousin" },
+    { id: "lee", name: "Lee Doan", initials: "L", color: "#38bdf8", role: "Host", avatar: "assets/avatars/lee.jpg" },
+    { id: "ryan", name: "Ryan Doan", initials: "R", color: "#818cf8", role: "Host", avatar: "assets/avatars/ryan.jpg" },
+    { id: "kathy", name: "Kathy Doan", initials: "K", color: "#c084fc", role: "Sister", avatar: "assets/avatars/kathy.jpg" },
+    { id: "mom", name: "Kim Chi Ton (Mom)", initials: "M", color: "#f472b6", role: "Guest of Honor", avatar: "assets/avatars/mom.jpg" },
+    { id: "bear", name: "Bearacles", initials: "B", color: "#fb923c", role: "Good Boy", avatar: "assets/avatars/bear.jpg" },
+    { id: "liz", name: "Elizabeth Dang", initials: "E", color: "#34d399", role: "Cousin", avatar: "assets/avatars/liz.jpg" },
     { id: "david", name: "David Crane", initials: "D", color: "#a78bfa", role: "Cousin" },
     { id: "linden", name: "Linden Crane", initials: "Ln", color: "#fbbf24", role: "VIP Kiddo" },
     { id: "dangParents", name: "Elizabeth's Parents", initials: "LP", color: "#2dd4bf", role: "Family" },
     { id: "wilson", name: "Wilson", initials: "W", color: "#f87171", role: "Family" },
-    { id: "anvi", name: "Anvi Ton", initials: "A", color: "#fb7185", role: "Cousin" },
-    { id: "scott", name: "Scott Mansfield", initials: "S", color: "#60a5fa", role: "Anvi's Boyfriend" }
+    { id: "anvi", name: "Anvi Ton", initials: "A", color: "#fb7185", role: "Cousin", avatar: "assets/avatars/anvi.jpg" },
+    { id: "scott", name: "Scott Mansfield", initials: "S", color: "#60a5fa", role: "Anvi's Boyfriend", avatar: "assets/avatars/scott.jpg" }
   ],
   flights: [
     {

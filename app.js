@@ -30,6 +30,12 @@
     return DATA.participants.find((p) => p.id === id);
   }
 
+  function avatarContent(p) {
+    return p.avatar
+      ? `<img class="avatar-img" src="${p.avatar}" alt="${p.name}" loading="lazy" />`
+      : p.initials;
+  }
+
   function showToast(msg) {
     const el = document.getElementById("toast");
     el.textContent = msg;
@@ -52,7 +58,7 @@
             title="${p.name} (${p.role})"
             data-pid="${p.id}"
             aria-pressed="${isActive}"
-          >${p.initials}</button>
+          >${avatarContent(p)}</button>
         `;
       })
       .join("");
@@ -130,7 +136,7 @@
                 .map((pid) => {
                   const p = getParticipant(pid);
                   return p
-                    ? `<span class="mini-avatar" style="background:${p.color}" title="${p.name}">${p.initials}</span>`
+                    ? `<span class="mini-avatar" style="background:${p.color}" title="${p.name}">${avatarContent(p)}</span>`
                     : "";
                 })
                 .join("");
@@ -248,7 +254,7 @@
         const isActive = state.selectedParticipant === p.id;
         return `
           <li class="crew-row ${isActive ? "active" : ""}" data-pid="${p.id}">
-            <span class="crew-avatar" style="background:${p.color}">${p.initials}</span>
+            <span class="crew-avatar" style="background:${p.color}">${avatarContent(p)}</span>
             <div class="crew-info">
               <div class="crew-name">${p.name}</div>
               <div class="crew-role">${p.role}</div>
