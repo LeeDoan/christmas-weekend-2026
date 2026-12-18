@@ -742,5 +742,13 @@
     { passive: true }
   );
 
+  // Sticky compact date pills on scroll
+  const dateStripEl = document.getElementById("dateStrip");
+  function syncStickyDateStrip() {
+    dateStripEl.classList.toggle("compact", window.scrollY > 90);
+  }
+  window.addEventListener("scroll", syncStickyDateStrip, { passive: true });
+  syncStickyDateStrip();
+
   renderAll();
 })();
