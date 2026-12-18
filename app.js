@@ -36,6 +36,15 @@
       : p.initials;
   }
 
+  function formatDuration(mins) {
+    if (!mins) return "";
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    if (h && m) return `${h}h ${m}m`;
+    if (h) return `${h}h`;
+    return `${m}m`;
+  }
+
   function showToast(msg) {
     const el = document.getElementById("toast");
     el.textContent = msg;
@@ -141,27 +150,39 @@
                   ? `<button type="button" class="action-chip copy-conf" data-code="${ev.badge}">📋 Copy ${ev.badge}</button>`
                   : "";
 
+              const mins = ev.durationMins || 60;
+              const minH = Math.max(108, Math.round(mins * 1.15));
+              const durLabel = formatDuration(mins);
+              const timeRange = ev.endTime ? `${ev.time} – ${ev.endTime}` : ev.time;
+
               return `
-                <article class="event-card ${isExpanded ? "expanded" : ""}" data-eid="${ev.id}">
-                  <div class="event-meta-row">
-                    <span class="event-meta">${ev.meta}</span>
-                    ${ev.badge ? `<span class="event-badge ${ev.flightId ? "open-flight-btn" : ""}" ${ev.flightId ? `data-fid="${ev.flightId}"` : ""}>${ev.badge}</span>` : ""}
+                <article class="event-card ${isExpanded ? "expanded" : ""}" data-eid="${ev.id}" data-cat="${ev.category}" style="min-height:${minH}px">
+                  <div>
+                    <div class="event-meta-row">
+                      <span class="event-meta">${ev.meta}</span>
+                      <div style="display:flex;align-items:center;gap:6px">
+                        ${durLabel ? `<span class="duration-pill">${timeRange} · ${durLabel}</span>` : ""}
+                        ${ev.badge ? `<span class="event-badge ${ev.flightId ? "open-flight-btn" : ""}" ${ev.flightId ? `data-fid="${ev.flightId}"` : ""}>${ev.badge}</span>` : ""}
+                      </div>
+                    </div>
+                    <div class="event-title-row">
+                      <h3 class="event-title">${ev.title}</h3>
+                      <span class="expand-chevron" aria-hidden="true">▾</span>
+                    </div>
+                    <p class="event-desc">${ev.description}</p>
                   </div>
-                  <div class="event-title-row">
-                    <h3 class="event-title">${ev.title}</h3>
-                    <span class="expand-chevron" aria-hidden="true">▾</span>
-                  </div>
-                  <p class="event-desc">${ev.description}</p>
-                  <div class="event-footer">
-                    <div class="mini-avatars" data-eids="${ev.participants.join(",")}" title="Tap to see who's attending">${avatarsHtml}</div>
-                    <span class="event-loc-pill">${ev.location}</span>
-                  </div>
-                  <div class="event-details">
-                    ${tipsHtml ? `<ul class="tips-list">${tipsHtml}</ul>` : ""}
-                    <div class="action-links">
-                      ${flightBtn}
-                      ${mapLink}
-                      ${copyBtn}
+                  <div>
+                    <div class="event-footer">
+                      <div class="mini-avatars" data-eids="${ev.participants.join(",")}" title="Tap to see who's attending">${avatarsHtml}</div>
+                      <span class="event-loc-pill">${ev.location}</span>
+                    </div>
+                    <div class="event-details">
+                      ${tipsHtml ? `<ul class="tips-list">${tipsHtml}</ul>` : ""}
+                      <div class="action-links">
+                        ${flightBtn}
+                        ${mapLink}
+                        ${copyBtn}
+                      </div>
                     </div>
                   </div>
                 </article>

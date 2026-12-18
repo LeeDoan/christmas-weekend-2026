@@ -114,6 +114,8 @@ window.ITINERARY_DATA = {
         {
           id: "fri-arrive",
           time: "10:53 AM",
+          endTime: "12:00 PM",
+          durationMins: 67,
           category: "transit",
           flightId: "mom-flight",
           title: "Mom Lands at LGA (DL 1573) → 301 W 53rd",
@@ -128,6 +130,8 @@ window.ITINERARY_DATA = {
         {
           id: "fri-rest",
           time: "12:00 PM",
+          endTime: "2:00 PM",
+          durationMins: 120,
           category: "home",
           title: "Settle In & Midday Rest at Home",
           meta: "FRI DEC 25 · 12:00 PM · APT 25K",
@@ -139,6 +143,8 @@ window.ITINERARY_DATA = {
         {
           id: "fri-bear-walk",
           time: "2:00 PM",
+          endTime: "4:30 PM",
+          durationMins: 150,
           category: "outdoors",
           title: "Bear Walk · 30 Rock Tree & Bryant Park Village",
           meta: "FRI DEC 25 · 2:00 PM · MIDTOWN",
@@ -156,6 +162,8 @@ window.ITINERARY_DATA = {
         {
           id: "fri-dinner",
           time: "6:30 PM",
+          endTime: "8:30 PM",
+          durationMins: 120,
           category: "dining",
           title: "Christmas Dinner",
           meta: "FRI DEC 25 · 6:30 PM · HOME / MIDTOWN",
@@ -182,6 +190,8 @@ window.ITINERARY_DATA = {
         {
           id: "sat-bear",
           time: "8:30 AM",
+          endTime: "9:45 AM",
+          durationMins: 75,
           category: "outdoors",
           title: "Central Park Morning Walk with Bear",
           meta: "SAT DEC 26 · 8:30 AM · CENTRAL PARK",
@@ -194,6 +204,8 @@ window.ITINERARY_DATA = {
         {
           id: "sat-xmas",
           time: "10:00 AM",
+          endTime: "1:00 PM",
+          durationMins: 180,
           category: "family",
           title: "Family \"Christmas Morning\" & Gift Exchange",
           meta: "SAT DEC 26 · 10:00 AM · 301 W 53RD",
@@ -212,6 +224,8 @@ window.ITINERARY_DATA = {
         {
           id: "sat-risenyc",
           time: "1:00 PM",
+          endTime: "2:30 PM",
+          durationMins: 90,
           category: "activity",
           title: "RiseNYC in Times Square",
           meta: "SAT DEC 26 · 1:00 PM · TIMES SQUARE",
@@ -225,6 +239,8 @@ window.ITINERARY_DATA = {
         {
           id: "sat-dimsum",
           time: "2:30 PM",
+          endTime: "4:15 PM",
+          durationMins: 105,
           category: "dining",
           title: "Late Lunch · Szechuan Mountain House",
           meta: "SAT DEC 26 · 2:30 PM · HELL'S KITCHEN",
@@ -238,6 +254,8 @@ window.ITINERARY_DATA = {
         {
           id: "sat-anvi-scott-depart",
           time: "3:00 PM",
+          endTime: "3:30 PM",
+          durationMins: 30,
           category: "transit",
           flightId: "anvi-scott-flight",
           title: "Anvi & Scott Head to LGA (AA 471)",
@@ -252,6 +270,8 @@ window.ITINERARY_DATA = {
         {
           id: "sat-hang",
           time: "5:00 PM",
+          endTime: "9:00 PM",
+          durationMins: 240,
           category: "home",
           title: "Evening Hang & Late Game Night",
           meta: "SAT DEC 26 · 5:00 PM · 301 W 53RD / DANG-CRANE",
@@ -278,6 +298,8 @@ window.ITINERARY_DATA = {
         {
           id: "sun-breakfast",
           time: "8:15 AM",
+          endTime: "9:15 AM",
+          durationMins: 60,
           category: "dining",
           title: "Morning Breakfast with Mom",
           meta: "SUN DEC 27 · 8:15 AM · MIDTOWN WEST",
@@ -289,6 +311,8 @@ window.ITINERARY_DATA = {
         {
           id: "sun-dropoff",
           time: "9:30 AM",
+          endTime: "10:15 AM",
+          durationMins: 45,
           category: "transit",
           title: "Drop Mom at Liz & David's",
           meta: "SUN DEC 27 · 9:30 AM · DANG-CRANE HOME",
@@ -301,6 +325,8 @@ window.ITINERARY_DATA = {
         {
           id: "sun-bluemangroup",
           time: "11:00 AM",
+          endTime: "1:00 PM",
+          durationMins: 120,
           category: "activity",
           title: "Blue Man Group Holiday Tour",
           meta: "SUN DEC 27 · 11:00 AM · ASTOR PLACE",
@@ -314,6 +340,8 @@ window.ITINERARY_DATA = {
         {
           id: "sun-jfk",
           time: "1:00 PM",
+          endTime: "3:00 PM",
+          durationMins: 120,
           category: "transit",
           title: "Lee & Ryan Head to JFK Airport",
           meta: "SUN DEC 27 · 1:00 PM · MIDTOWN → JFK",
@@ -326,6 +354,8 @@ window.ITINERARY_DATA = {
         {
           id: "sun-flight",
           time: "5:00 PM",
+          endTime: "12:10 AM",
+          durationMins: 180,
           category: "flight",
           flightId: "lee-ryan-flight",
           title: "Flight DL 9357 / KLM KL 642 (JFK → AMS)",
@@ -354,6 +384,8 @@ window.ITINERARY_DATA = {
         {
           id: "mon-prep",
           time: "7:00 AM",
+          endTime: "8:30 AM",
+          durationMins: 90,
           category: "transit",
           title: "Morning Airport Departure Prep",
           meta: "MON DEC 28 · 7:00 AM · TO JFK",
@@ -366,6 +398,8 @@ window.ITINERARY_DATA = {
         {
           id: "mon-flight",
           time: "9:10 AM",
+          endTime: "12:13 PM",
+          durationMins: 183,
           category: "flight",
           flightId: "mom-flight",
           title: "Mom & Dang Parents Fly Home (DL 2019 · JFK → MCO)",

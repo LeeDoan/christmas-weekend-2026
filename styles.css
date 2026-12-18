@@ -354,13 +354,41 @@ html, body {
 }
 
 .event-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--emerald);
   border-radius: var(--radius-lg);
-  padding: 15px 16px;
+  padding: 14px 16px;
   backdrop-filter: blur(12px);
   cursor: pointer;
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.event-card[data-cat="flight"],
+.event-card[data-cat="transit"] {
+  border-left-color: var(--sky);
+}
+
+.event-card[data-cat="family"] {
+  border-left-color: var(--gold);
+}
+
+.event-card[data-cat="dining"] {
+  border-left-color: var(--pink);
+}
+
+.duration-pill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .event-card:hover {
