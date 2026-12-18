@@ -17,7 +17,7 @@ window.ITINERARY_DATA = {
     { id: "linden", name: "Linden Crane", initials: "Ln", color: "#fbbf24", role: "VIP Kiddo", avatar: "assets/avatars/linden.jpg" },
     { id: "loc", name: "Loc Dang", initials: "Lo", color: "#2dd4bf", role: "Liz's Dad", avatar: "assets/avatars/loc.jpg" },
     { id: "huong", name: "Huong Ton", initials: "H", color: "#22d3ee", role: "Liz's Mom", avatar: "assets/avatars/huong.jpg" },
-    { id: "wilson", name: "Wilson", initials: "W", color: "#f87171", role: "Family" },
+    { id: "wilson", name: "Wilson Dang", initials: "W", color: "#f87171", role: "Liz's Brother" },
     { id: "anvi", name: "Anvi Ton", initials: "A", color: "#fb7185", role: "Cousin", avatar: "assets/avatars/anvi.jpg" },
     { id: "scott", name: "Scott Mansfield", initials: "S", color: "#60a5fa", role: "Anvi's Boyfriend", avatar: "assets/avatars/scott.jpg" }
   ],
