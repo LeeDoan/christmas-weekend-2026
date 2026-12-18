@@ -171,6 +171,20 @@ window.ITINERARY_DATA = {
           description: "Cozy Christmas evening dinner for Lee, Ryan, Kathy, and Mom.",
           participants: ["lee", "ryan", "kathy", "mom"],
           tips: ["Confirm if dining in or reserving a quiet Christmas Day spot nearby"]
+        },
+        {
+          id: "fri-games",
+          time: "8:30 PM",
+          endTime: "10:30 PM",
+          durationMins: 120,
+          category: "home",
+          title: "Christmas Evening Board Games",
+          meta: "FRI DEC 25 · 8:30 PM · APT 25K",
+          location: "301 W 53rd St, Apt 25K",
+          description: "Cozy post-dinner board game night at home with Lee, Ryan, Kathy, and Mom.",
+          badge: "Game Night",
+          participants: ["lee", "ryan", "kathy", "mom"],
+          tips: ["Keep it light and festive ahead of Saturday morning's Bear walk & Boxing Day Christmas Morning"]
         }
       ]
     },
