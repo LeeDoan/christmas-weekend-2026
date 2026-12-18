@@ -633,35 +633,167 @@ html, body {
   text-align: center;
 }
 
-/* Floating Bottom Dock */
-.bottom-dock {
+/* Fixed Bottom Task Bar */
+.bottom-tab-bar {
   position: fixed;
-  bottom: 16px;
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 20;
+  width: 100%;
+  max-width: 560px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: rgba(14, 21, 37, 0.92);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-strong);
+  padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
 }
-.dock-btn {
+
+.tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 6px 4px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+
+.tab-btn.active {
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.tab-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.tab-icon-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: var(--cream);
+  justify-content: center;
+}
+
+.tab-badge {
+  position: absolute;
+  top: -5px;
+  right: -22px;
+  background: var(--gold);
   color: var(--bg-base);
-  border: none;
+  font-size: 0.58rem;
+  font-weight: 800;
+  padding: 1px 5px;
   border-radius: 999px;
-  padding: 11px 18px;
+}
+
+/* Weekend Vertical Timeline View */
+.weekend-timeline {
+  position: relative;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.weekend-timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--sky), var(--emerald), var(--gold));
+  border-radius: 999px;
+}
+
+.tl-day-block {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.tl-day-block:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.tl-node-dot {
+  position: absolute;
+  left: -19px;
+  top: 18px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 2.5px solid var(--bg-base);
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.3);
+}
+
+.tl-day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tl-day-date {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+
+.tl-day-jump {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.tl-day-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.tl-milestones {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tl-milestone-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--cream-muted);
+}
+
+.tl-time {
+  flex: 0 0 68px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.88rem;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
-}
-.dock-count {
-  background: var(--bg-base);
-  color: var(--cream);
-  font-size: 0.72rem;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: 0.74rem;
+  color: var(--gold);
 }
 
 /* Slide-up Checklist Drawer */
