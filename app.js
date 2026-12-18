@@ -178,10 +178,14 @@
         </div>
         <h2 class="day-theme">${day.theme}</h2>
         <p class="day-summary">${day.summary}</p>
-        <div class="rhythm-bar-wrap">
-          <span>Energy</span>
-          <div class="rhythm-track"><div class="rhythm-fill" style="width:${day.energyLevel}%"></div></div>
-          <span>${day.sensoryLevel}</span>
+        <div class="energy-row">
+          <div class="energy-meta">
+            <span class="energy-label">Energy</span>
+            <span class="energy-sub">${day.sensoryLevel}</span>
+          </div>
+          <div class="energy-boxes" aria-label="Energy ${day.energyBoxes} of 5">
+            ${Array.from({ length: 5 }, (_, i) => `<span class="energy-box ${i < (day.energyBoxes || 1) ? "filled" : ""}"></span>`).join("")}
+          </div>
         </div>
       </div>
       <div class="timeline-list">${eventsHtml}</div>

@@ -299,25 +299,51 @@ html, body {
   margin-bottom: 12px;
 }
 
-.rhythm-bar-wrap {
+.energy-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.74rem;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.energy-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.energy-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.rhythm-track {
-  flex: 1;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  overflow: hidden;
+.energy-sub {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cream);
 }
-.rhythm-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--emerald), var(--gold));
+
+.energy-boxes {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.energy-box {
+  width: 18px;
+  height: 10px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.energy-box.filled {
+  background: linear-gradient(135deg, var(--emerald), var(--gold));
+  border-color: transparent;
 }
 
 /* Timeline Event Cards */
