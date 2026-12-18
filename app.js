@@ -104,7 +104,6 @@
           >
             <span class="dow">${day.dow}</span>
             <span class="num">${day.dayNum}</span>
-            ${day.hasDot ? '<span class="date-dot" aria-hidden="true"></span>' : ""}
           </button>
         `;
       })
