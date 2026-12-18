@@ -610,5 +610,44 @@
     if (e.target === crewModalBackdrop) crewModalBackdrop.classList.add("hidden");
   });
 
+  // Swipe left / right between days on the main Days view
+  const daysViewEl = document.getElementById("daysView");
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  daysViewEl.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.changedTouches.length !== 1) return;
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  daysViewEl.addEventListener(
+    "touchend",
+    (e) => {
+      if (state.activeTab !== "days" || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+
+      const idx = DATA.days.findIndex((d) => d.id === state.activeDayId);
+      if (idx === -1) return;
+
+      if (dx < 0 && idx < DATA.days.length - 1) {
+        state.activeDayId = DATA.days[idx + 1].id;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (dx > 0 && idx > 0) {
+        state.activeDayId = DATA.days[idx - 1].id;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    },
+    { passive: true }
+  );
+
   renderAll();
 })();
