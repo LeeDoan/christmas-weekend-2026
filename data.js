@@ -15,7 +15,8 @@ window.ITINERARY_DATA = {
     { id: "liz", name: "Elizabeth Dang", initials: "E", color: "#34d399", role: "Cousin", avatar: "assets/avatars/liz.jpg" },
     { id: "david", name: "David Crane", initials: "D", color: "#a78bfa", role: "Cousin", avatar: "assets/avatars/david.jpg" },
     { id: "linden", name: "Linden Crane", initials: "Ln", color: "#fbbf24", role: "VIP Kiddo", avatar: "assets/avatars/linden.jpg" },
-    { id: "dangParents", name: "Elizabeth's Parents", initials: "LP", color: "#2dd4bf", role: "Family" },
+    { id: "loc", name: "Loc Dang", initials: "Lo", color: "#2dd4bf", role: "Liz's Dad", avatar: "assets/avatars/loc.jpg" },
+    { id: "huong", name: "Huong Ton", initials: "H", color: "#22d3ee", role: "Liz's Mom", avatar: "assets/avatars/huong.jpg" },
     { id: "wilson", name: "Wilson", initials: "W", color: "#f87171", role: "Family" },
     { id: "anvi", name: "Anvi Ton", initials: "A", color: "#fb7185", role: "Cousin", avatar: "assets/avatars/anvi.jpg" },
     { id: "scott", name: "Scott Mansfield", initials: "S", color: "#60a5fa", role: "Anvi's Boyfriend", avatar: "assets/avatars/scott.jpg" }
@@ -181,7 +182,7 @@ window.ITINERARY_DATA = {
           mapsUrl: "https://maps.google.com/?q=301+W+53rd+St,+New+York,+NY+10019",
           description: "Everyone gathers at Lee & Ryan's for Christmas Morning! Tree, coffee, pastries, and gift exchange with Kathy, Anvi, Scott, Liz, David, Linden, Liz's parents, and Wilson.",
           badge: "Main Event",
-          participants: ["lee", "ryan", "kathy", "mom", "bear", "liz", "david", "linden", "dangParents", "wilson", "anvi", "scott"],
+          participants: ["lee", "ryan", "kathy", "mom", "bear", "liz", "david", "linden", "loc", "huong", "wilson", "anvi", "scott"],
           tips: [
             "Anvi & Scott join for Christmas Morning & RiseNYC before heading to LGA at 3:00 PM",
             "Linden note: Familiar faces only — keep the pace warm and low-pressure",
@@ -199,7 +200,7 @@ window.ITINERARY_DATA = {
           mapsUrl: "https://maps.google.com/?q=RiseNY+160+W+45th+St,+New+York,+NY",
           description: "Immersive NYC museum & soaring flying-theater ride over the skyline. Easy walk down from 53rd St.",
           badge: "Book Tickets",
-          participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "dangParents", "wilson", "anvi", "scott"],
+          participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "loc", "huong", "wilson", "anvi", "scott"],
           tips: ["~10 min walk from 301 W 53rd", "Check timed-entry availability for the group"]
         },
         {
@@ -212,7 +213,7 @@ window.ITINERARY_DATA = {
           mapsUrl: "https://maps.google.com/?q=Szechuan+Mountain+House+353+W+46th+St,+New+York,+NY+10036",
           description: "Proposed family-style Sichuan lunch at Szechuan Mountain House (353 W 46th St, Restaurant Row) — a quick 5-minute walk from RiseNYC.",
           badge: "Proposed",
-          participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "dangParents", "wilson"],
+          participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "loc", "huong", "wilson"],
           tips: ["353 W 46th St (between 8th & 9th Ave, ~5 min walk from RiseNYC)", "Reserve a large table for 9 (or check walk-in wait for 2:30 PM)"]
         },
         {
@@ -237,7 +238,7 @@ window.ITINERARY_DATA = {
           meta: "SAT DEC 26 · 5:00 PM · 301 W 53RD / DANG-CRANE",
           location: "301 W 53rd or Dang-Crane Residence",
           description: "Afternoon decompression and relaxed evening hang. Grown-up board/card games start once Linden is asleep.",
-          participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "dangParents", "wilson"],
+          participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "loc", "huong", "wilson"],
           tips: ["Flexible based on Linden's energy & Mom's rest needs"]
         }
       ]
@@ -274,7 +275,7 @@ window.ITINERARY_DATA = {
           location: "Liz & David's Residence",
           description: "Drop-off by 9:30 AM sharp so the group has plenty of buffer to reach Astor Place by 10:30 AM.",
           badge: "Hard Cutoff",
-          participants: ["lee", "mom", "liz", "david", "dangParents", "wilson"],
+          participants: ["lee", "mom", "liz", "david", "loc", "huong", "wilson"],
           tips: ["Target arrival at Liz & David's: 9:30 AM"]
         },
         {
@@ -287,7 +288,7 @@ window.ITINERARY_DATA = {
           mapsUrl: "https://maps.google.com/?q=Astor+Place+Theatre+434+Lafayette+St,+New+York,+NY",
           description: "Matinee show with David, Liz, Wilson, and Liz's parents. Mom's seat is right next to David & Liz in Orchestra Row S.",
           badge: "Orch · Row S",
-          participants: ["mom", "liz", "david", "dangParents", "wilson"],
+          participants: ["mom", "liz", "david", "loc", "huong", "wilson"],
           tips: ["Arrive by 10:30 AM for seating", "Orchestra Section, Row S confirmed by David"]
         },
         {
@@ -338,7 +339,7 @@ window.ITINERARY_DATA = {
           location: "JFK Airport",
           mapsUrl: "https://maps.google.com/?q=JFK+International+Airport,+Queens,+NY",
           description: "Mom can head to Liz & David's beforehand or travel directly with Liz's parents to JFK. Carry-on only.",
-          participants: ["mom", "dangParents"],
+          participants: ["mom", "loc", "huong"],
           tips: ["Carry-on only — no checked bag drop needed"]
         },
         {
@@ -351,7 +352,7 @@ window.ITINERARY_DATA = {
           location: "JFK Term 4 → Orlando (MCO)",
           description: "Mom (Kim Chi Ton, Delta DL 2019, Airbus A321neo, Conf GVVL23) departs JFK Terminal 4 at 9:10 AM and arrives MCO Terminal B at 12:13 PM.",
           badge: "GVVL23",
-          participants: ["mom", "dangParents"],
+          participants: ["mom", "loc", "huong"],
           tips: ["Delta DL 2019 · Conf GVVL23", "SkyMiles #9292837102 · Carry-on only"]
         }
       ]
