@@ -16,7 +16,9 @@ window.ITINERARY_DATA = {
     { id: "david", name: "David Crane", initials: "D", color: "#a78bfa", role: "Cousin" },
     { id: "linden", name: "Linden Crane", initials: "Ln", color: "#fbbf24", role: "VIP Kiddo" },
     { id: "dangParents", name: "Elizabeth's Parents", initials: "LP", color: "#2dd4bf", role: "Family" },
-    { id: "wilson", name: "Wilson", initials: "W", color: "#f87171", role: "Family" }
+    { id: "wilson", name: "Wilson", initials: "W", color: "#f87171", role: "Family" },
+    { id: "anvi", name: "Anvi Ton", initials: "A", color: "#fb7185", role: "Cousin" },
+    { id: "scott", name: "Scott Mansfield", initials: "S", color: "#60a5fa", role: "Cousin" }
   ],
   flights: [
     {
@@ -150,10 +152,11 @@ window.ITINERARY_DATA = {
           meta: "SAT DEC 26 · 10:00 AM · 301 W 53RD",
           location: "301 W 53rd St, Apt 25K",
           mapsUrl: "https://maps.google.com/?q=301+W+53rd+St,+New+York,+NY+10019",
-          description: "Everyone gathers at Lee & Ryan's for Christmas Morning! Tree, coffee, pastries, and gift exchange with Kathy, Liz, David, Linden, Liz's parents, and Wilson.",
+          description: "Everyone gathers at Lee & Ryan's for Christmas Morning! Tree, coffee, pastries, and gift exchange with Kathy, Anvi, Scott, Liz, David, Linden, Liz's parents, and Wilson.",
           badge: "Main Event",
-          participants: ["lee", "ryan", "kathy", "mom", "bear", "liz", "david", "linden", "dangParents", "wilson"],
+          participants: ["lee", "ryan", "kathy", "mom", "bear", "liz", "david", "linden", "dangParents", "wilson", "anvi", "scott"],
           tips: [
+            "Anvi & Scott join for Christmas Morning before heading to the airport at 1:30 PM",
             "Linden note: Familiar faces only — keep the pace warm and low-pressure",
             "Save grown-up games for evening after Linden's bedtime so he doesn't feel left out",
             "Liz & David are bringing Christmas gifts they held from Dec 19"
@@ -171,6 +174,18 @@ window.ITINERARY_DATA = {
           badge: "Book Tickets",
           participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "dangParents", "wilson"],
           tips: ["~10 min walk from 301 W 53rd", "Check timed-entry availability for the group"]
+        },
+        {
+          id: "sat-anvi-scott-depart",
+          time: "1:30 PM",
+          category: "transit",
+          title: "Anvi & Scott Head to the Airport",
+          meta: "SAT DEC 26 · 1:30 PM · DEPARTURE",
+          location: "301 W 53rd → Airport",
+          description: "Anvi Ton & Scott Mansfield depart after Christmas Morning to catch their flight.",
+          badge: "1:30 PM",
+          participants: ["anvi", "scott"],
+          tips: ["Safe travels!"]
         },
         {
           id: "sat-dimsum",
