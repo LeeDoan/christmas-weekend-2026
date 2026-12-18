@@ -143,7 +143,7 @@
                 ? `<button type="button" class="action-chip open-flight-btn" data-fid="${ev.flightId}">✈ Flight Details</button>`
                 : "";
               const copyBtn =
-                ev.badge && (ev.badge === "GVVL23" || ev.badge === "GLSUGB")
+                ev.badge && (ev.badge === "GVVL23" || ev.badge === "GLSUGB" || ev.badge === "UWAQQK")
                   ? `<button type="button" class="action-chip copy-conf" data-code="${ev.badge}">📋 Copy ${ev.badge}</button>`
                   : "";
 

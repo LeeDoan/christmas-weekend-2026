@@ -18,7 +18,7 @@ window.ITINERARY_DATA = {
     { id: "dangParents", name: "Elizabeth's Parents", initials: "LP", color: "#2dd4bf", role: "Family" },
     { id: "wilson", name: "Wilson", initials: "W", color: "#f87171", role: "Family" },
     { id: "anvi", name: "Anvi Ton", initials: "A", color: "#fb7185", role: "Cousin" },
-    { id: "scott", name: "Scott Mansfield", initials: "S", color: "#60a5fa", role: "Cousin" }
+    { id: "scott", name: "Scott Mansfield", initials: "S", color: "#60a5fa", role: "Anvi's Boyfriend" }
   ],
   flights: [
     {
@@ -65,6 +65,33 @@ window.ITINERARY_DATA = {
           toCity: "Amsterdam",
           timeNote: "Departs 5:00 PM · Head to JFK ~1:00 PM",
           status: "Confirmed · Premium Comfort"
+        }
+      ]
+    },
+    {
+      id: "anvi-scott-flight",
+      traveler: "Anvi Ton & Scott Mansfield",
+      airline: "American Airlines",
+      tripType: "Main Cabin · CapOne H-N-D484B4",
+      confirmation: "UWAQQK",
+      legs: [
+        {
+          label: "Outbound · Sat Dec 26 · AA 471 (Nonstop · 3h 06m)",
+          from: "LGA",
+          fromCity: "New York LGA · 6:56 PM",
+          to: "MCO",
+          toCity: "Orlando · 10:02 PM",
+          timeNote: "Departing for LGA at 3:00 PM (6:56 PM flight)",
+          status: "Confirmed · Main Cabin"
+        },
+        {
+          label: "Return · Mon Jan 4 · AA 3123 (Nonstop · 2h 44m)",
+          from: "MCO",
+          fromCity: "Orlando · 6:10 PM",
+          to: "LGA",
+          toCity: "New York LGA · 8:54 PM",
+          timeNote: "Returns Mon, Jan 4, 2027",
+          status: "Confirmed · Main Cabin"
         }
       ]
     }
@@ -156,7 +183,7 @@ window.ITINERARY_DATA = {
           badge: "Main Event",
           participants: ["lee", "ryan", "kathy", "mom", "bear", "liz", "david", "linden", "dangParents", "wilson", "anvi", "scott"],
           tips: [
-            "Anvi & Scott join for Christmas Morning before heading to the airport at 1:30 PM",
+            "Anvi & Scott join for Christmas Morning & RiseNYC before heading to LGA at 3:00 PM",
             "Linden note: Familiar faces only — keep the pace warm and low-pressure",
             "Save grown-up games for evening after Linden's bedtime so he doesn't feel left out",
             "Liz & David are bringing Christmas gifts they held from Dec 19"
@@ -172,20 +199,8 @@ window.ITINERARY_DATA = {
           mapsUrl: "https://maps.google.com/?q=RiseNY+160+W+45th+St,+New+York,+NY",
           description: "Immersive NYC museum & soaring flying-theater ride over the skyline. Easy walk down from 53rd St.",
           badge: "Book Tickets",
-          participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "dangParents", "wilson"],
+          participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "dangParents", "wilson", "anvi", "scott"],
           tips: ["~10 min walk from 301 W 53rd", "Check timed-entry availability for the group"]
-        },
-        {
-          id: "sat-anvi-scott-depart",
-          time: "1:30 PM",
-          category: "transit",
-          title: "Anvi & Scott Head to the Airport",
-          meta: "SAT DEC 26 · 1:30 PM · DEPARTURE",
-          location: "301 W 53rd → Airport",
-          description: "Anvi Ton & Scott Mansfield depart after Christmas Morning to catch their flight.",
-          badge: "1:30 PM",
-          participants: ["anvi", "scott"],
-          tips: ["Safe travels!"]
         },
         {
           id: "sat-dimsum",
@@ -199,6 +214,20 @@ window.ITINERARY_DATA = {
           badge: "Proposed",
           participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "dangParents", "wilson"],
           tips: ["353 W 46th St (between 8th & 9th Ave, ~5 min walk from RiseNYC)", "Reserve a large table for 9 (or check walk-in wait for 2:30 PM)"]
+        },
+        {
+          id: "sat-anvi-scott-depart",
+          time: "3:00 PM",
+          category: "transit",
+          flightId: "anvi-scott-flight",
+          title: "Anvi & Scott Head to LGA (AA 471)",
+          meta: "SAT DEC 26 · 3:00 PM · TO LAGUARDIA",
+          location: "LGA → Orlando (MCO)",
+          mapsUrl: "https://maps.google.com/?q=LaGuardia+Airport,+Queens,+NY",
+          description: "Anvi Ton & Scott Mansfield head to LaGuardia at 3:00 PM for American Airlines AA 471 (LGA 6:56 PM → MCO 10:02 PM, Conf UWAQQK).",
+          badge: "UWAQQK",
+          participants: ["anvi", "scott"],
+          tips: ["AA Conf: UWAQQK · Capital One Travel: H-N-D484B4", "AA 471 departs LGA 6:56 PM, arrives MCO 10:02 PM", "Return flight AA 3123 on Mon Jan 4, 2027"]
         },
         {
           id: "sat-hang",
