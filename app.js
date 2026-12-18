@@ -771,5 +771,62 @@
   window.addEventListener("scroll", syncStickyDateStrip, { passive: true });
   syncStickyDateStrip();
 
+  function initSnowfall() {
+    const canvas = document.getElementById("snowCanvas");
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    const flakes = Array.from({ length: 46 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1.1 + Math.random() * 2.2,
+      speed: 0.35 + Math.random() * 0.75,
+      drift: (Math.random() - 0.5) * 0.35,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.25 + Math.random() * 0.5
+    }));
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    let t = 0;
+    function tick() {
+      if (!document.hidden) {
+        t += 0.015;
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          f.y += f.speed / Math.max(height, 400);
+          f.x += (Math.sin(t + f.phase) * 0.25 + f.drift) / Math.max(width, 400);
+          if (f.y > 1.02) {
+            f.y = -0.02;
+            f.x = Math.random();
+          }
+          if (f.x > 1.02) f.x = -0.02;
+          if (f.x < -0.02) f.x = 1.02;
+
+          ctx.beginPath();
+          ctx.arc(f.x * width, f.y * height, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(248, 250, 252, ${f.alpha})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  initSnowfall();
   renderAll();
 })();
