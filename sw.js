@@ -1,5 +1,5 @@
-const CACHE_NAME = 'nyc-xmas-2026-v2';
-const PRECACHE_URLS = ['./', './index.html', './styles.css?v=8', './data.js?v=8', './app.js?v=9', './manifest.json'];
+const CACHE_NAME = 'nyc-xmas-2026-v3';
+const PRECACHE_URLS = ['./', './index.html', './styles.css?v=9', './data.js?v=10', './app.js?v=10', './manifest.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -31,7 +31,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   const isMapOrCdn =
     url.hostname === 'unpkg.com' ||
-    url.hostname.endsWith('.basemaps.cartocdn.com');
+    url.hostname.endsWith('tile.openstreetmap.org');
 
   event.respondWith(
     fetch(event.request).then(response => {
