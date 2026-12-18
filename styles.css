@@ -33,7 +33,7 @@ html, body {
   color: var(--cream);
   font-family: var(--font-body);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -189,21 +189,23 @@ html, body {
 
 /* Sticky Full-Width Date Selector Strip */
 .date-strip {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 25;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  padding: 6px 0 10px;
+  padding: max(6px, env(safe-area-inset-top)) 0 10px;
   margin-bottom: 10px;
   background: linear-gradient(180deg, rgba(14, 21, 37, 0.96) 75%, rgba(14, 21, 37, 0) 100%);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   transition: padding 0.2s ease;
 }
 
 .date-strip.compact {
-  padding: 8px 0;
+  padding: max(8px, env(safe-area-inset-top)) 0 8px;
   margin-bottom: 10px;
   background: rgba(14, 21, 37, 0.94);
   border-bottom: 1px solid var(--border-subtle);

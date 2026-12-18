@@ -1,5 +1,5 @@
-const CACHE_NAME = 'nyc-xmas-2026-v5';
-const PRECACHE_URLS = ['./', './index.html', './styles.css?v=10', './data.js?v=11', './app.js?v=11', './manifest.json'];
+const CACHE_NAME = 'nyc-xmas-2026-v6';
+const PRECACHE_URLS = ['./', './index.html', './styles.css?v=11', './data.js?v=11', './app.js?v=11', './manifest.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
