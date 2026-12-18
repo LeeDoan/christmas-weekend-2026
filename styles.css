@@ -73,7 +73,7 @@ html, body {
 .avatar-strip {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   overflow-x: auto;
   padding: 4px 2px 6px;
   scrollbar-width: none;
@@ -82,13 +82,13 @@ html, body {
 
 .avatar-btn {
   flex: 0 0 auto;
-  width: 31px;
-  height: 31px;
+  width: 29px;
+  height: 29px;
   border-radius: 999px;
   border: 2px solid transparent;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: #0e1525;
   cursor: pointer;
   display: grid;

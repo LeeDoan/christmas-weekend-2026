@@ -9,6 +9,7 @@ window.ITINERARY_DATA = {
   participants: [
     { id: "lee", name: "Lee Doan", initials: "L", color: "#38bdf8", role: "Host" },
     { id: "ryan", name: "Ryan Doan", initials: "R", color: "#818cf8", role: "Host" },
+    { id: "kathy", name: "Kathy Doan", initials: "K", color: "#c084fc", role: "Sister" },
     { id: "mom", name: "Kim Chi Ton (Mom)", initials: "M", color: "#f472b6", role: "Guest of Honor" },
     { id: "bear", name: "Bearacles", initials: "B", color: "#fb923c", role: "Good Boy" },
     { id: "liz", name: "Elizabeth Dang", initials: "E", color: "#34d399", role: "Cousin" },
@@ -90,7 +91,7 @@ window.ITINERARY_DATA = {
           mapsUrl: "https://maps.google.com/?q=LaGuardia+Airport+Terminal+C,+Queens,+NY",
           description: "Kim Chi Ton lands on Delta DL 1573 (Airbus A321, Conf GVVL23, carry-on only) — note: Delta automatically rebooked this flight earlier (arriving 10:53 AM, at Apt 25K ~11:45 AM).",
           badge: "GVVL23",
-          participants: ["lee", "ryan", "mom", "bear"],
+          participants: ["lee", "ryan", "kathy", "mom", "bear"],
           tips: ["DL 1573 departs MCO Term B at 8:15 AM, lands LGA Term C at 10:53 AM", "Carry-on only — quick pickup or cab to 301 W 53rd", "Exit-right walk protocol if taking Bear out together"]
         },
         {
@@ -101,7 +102,7 @@ window.ITINERARY_DATA = {
           meta: "FRI DEC 25 · 2:00 PM · APT 25K",
           location: "301 W 53rd St, Apt 25K",
           description: "Unpack, hot tea, and unhurried family catch-up at home while saving energy for Boxing Day.",
-          participants: ["lee", "ryan", "mom", "bear"],
+          participants: ["lee", "ryan", "kathy", "mom", "bear"],
           tips: ["Keep evening relaxed ahead of Saturday morning's full-house Christmas Morning"]
         },
         {
@@ -111,8 +112,8 @@ window.ITINERARY_DATA = {
           title: "Christmas Dinner",
           meta: "FRI DEC 25 · 6:30 PM · HOME / MIDTOWN",
           location: "Midtown West (Home or Nearby)",
-          description: "Cozy Christmas evening dinner for Lee, Ryan, and Mom.",
-          participants: ["lee", "ryan", "mom"],
+          description: "Cozy Christmas evening dinner for Lee, Ryan, Kathy, and Mom.",
+          participants: ["lee", "ryan", "kathy", "mom"],
           tips: ["Confirm if dining in or reserving a quiet Christmas Day spot nearby"]
         }
       ]
@@ -138,7 +139,7 @@ window.ITINERARY_DATA = {
           location: "Central Park South / Columbus Circle",
           mapsUrl: "https://maps.google.com/?q=Columbus+Circle,+New+York,+NY",
           description: "Brisk morning stroll with Bearacles before the cousins arrive.",
-          participants: ["lee", "ryan", "mom", "bear"],
+          participants: ["lee", "ryan", "kathy", "mom", "bear"],
           tips: ["Remember Bear's exit-right protocol on 53rd St", "Return by 9:45 AM to prep for guests"]
         },
         {
@@ -149,9 +150,9 @@ window.ITINERARY_DATA = {
           meta: "SAT DEC 26 · 10:00 AM · 301 W 53RD",
           location: "301 W 53rd St, Apt 25K",
           mapsUrl: "https://maps.google.com/?q=301+W+53rd+St,+New+York,+NY+10019",
-          description: "Everyone gathers at Lee & Ryan's for Christmas Morning! Tree, coffee, pastries, and gift exchange with Liz, David, Linden, Liz's parents, and Wilson.",
+          description: "Everyone gathers at Lee & Ryan's for Christmas Morning! Tree, coffee, pastries, and gift exchange with Kathy, Liz, David, Linden, Liz's parents, and Wilson.",
           badge: "Main Event",
-          participants: ["lee", "ryan", "mom", "bear", "liz", "david", "linden", "dangParents", "wilson"],
+          participants: ["lee", "ryan", "kathy", "mom", "bear", "liz", "david", "linden", "dangParents", "wilson"],
           tips: [
             "Linden note: Familiar faces only — keep the pace warm and low-pressure",
             "Save grown-up games for evening after Linden's bedtime so he doesn't feel left out",
@@ -168,8 +169,8 @@ window.ITINERARY_DATA = {
           mapsUrl: "https://maps.google.com/?q=RiseNY+160+W+45th+St,+New+York,+NY",
           description: "Immersive NYC museum & soaring flying-theater ride over the skyline. Easy walk down from 53rd St.",
           badge: "Book Tickets",
-          participants: ["lee", "ryan", "mom", "liz", "david", "linden", "dangParents", "wilson"],
-          tips: ["~10 min walk from 301 W 53rd", "Check timed-entry availability for group of 8"]
+          participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "dangParents", "wilson"],
+          tips: ["~10 min walk from 301 W 53rd", "Check timed-entry availability for the group"]
         },
         {
           id: "sat-dimsum",
@@ -181,7 +182,7 @@ window.ITINERARY_DATA = {
           mapsUrl: "https://maps.google.com/?q=Dim+Sum+Midtown+Manhattan",
           description: "Family-style late lunch after RiseNYC. Ideal for sharing plates across a big group.",
           badge: "Spot TBD",
-          participants: ["lee", "ryan", "mom", "liz", "david", "linden", "dangParents", "wilson"],
+          participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "dangParents", "wilson"],
           tips: ["Consider Dim Sum Palace (W 46th/56th) for quick walkability, or Chinatown if taking cabs"]
         },
         {
@@ -192,7 +193,7 @@ window.ITINERARY_DATA = {
           meta: "SAT DEC 26 · 5:00 PM · 301 W 53RD / DANG-CRANE",
           location: "301 W 53rd or Dang-Crane Residence",
           description: "Afternoon decompression and relaxed evening hang. Grown-up board/card games start once Linden is asleep.",
-          participants: ["lee", "ryan", "mom", "liz", "david", "linden", "dangParents", "wilson"],
+          participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "dangParents", "wilson"],
           tips: ["Flexible based on Linden's energy & Mom's rest needs"]
         }
       ]
@@ -217,7 +218,7 @@ window.ITINERARY_DATA = {
           meta: "SUN DEC 27 · 8:15 AM · MIDTOWN WEST",
           location: "Home or Neighborhood Cafe",
           description: "Unhurried breakfast together before heading to Liz & David's. (Liz's group is skipping group breakfast to keep morning calm.)",
-          participants: ["lee", "ryan", "mom"],
+          participants: ["lee", "ryan", "kathy", "mom"],
           tips: ["Pack Mom's overnight bag if she's staying at Liz's Sunday night ahead of Mon 9 AM flight"]
         },
         {
