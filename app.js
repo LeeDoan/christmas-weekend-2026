@@ -157,6 +157,10 @@
               const timeRange = ev.endTime ? `${ev.time} – ${ev.endTime}` : ev.time;
               const imgSrc = `assets/activities/${ev.id}.jpg`;
 
+              const siteLink = ev.websiteUrl
+                ? `<a class="tile-site-link" href="${ev.websiteUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ ${ev.websiteLabel || "Website"}</a>`
+                : "";
+
               return `
                 <article class="event-card ${isExpanded ? "expanded" : ""}" data-eid="${ev.id}" data-cat="${ev.category}" style="min-height:${minH}px">
                   <div>
@@ -180,7 +184,10 @@
                   <div>
                     <div class="event-footer">
                       <div class="mini-avatars" data-eids="${ev.participants.join(",")}" title="Tap to see who's attending">${avatarsHtml}</div>
-                      <span class="event-loc-pill">${ev.location}</span>
+                      <div class="event-footer-right">
+                        ${siteLink}
+                        <span class="event-loc-pill">${ev.location}</span>
+                      </div>
                     </div>
                     <div class="event-details">
                       ${tipsHtml ? `<ul class="tips-list">${tipsHtml}</ul>` : ""}
