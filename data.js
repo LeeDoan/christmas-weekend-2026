@@ -22,27 +22,27 @@ window.ITINERARY_DATA = {
       id: "mom-flight",
       traveler: "Kim Chi Ton (Mom)",
       airline: "Delta Air Lines",
-      tripType: "Multi-City · Carry-On Only",
+      tripType: "Main Basic (NE) · Carry-On Only",
       confirmation: "GVVL23",
       skymiles: "9292837102",
       legs: [
         {
-          label: "Inbound · Fri Dec 25",
+          label: "Inbound · Fri Dec 25 · DL 1573 (Airbus A321)",
           from: "MCO",
-          fromCity: "Orlando",
+          fromCity: "Orlando (Term B) · 8:15 AM",
           to: "LGA",
-          toCity: "LaGuardia, NY",
-          timeNote: "Lands ~12:00 PM at 301 W 53rd",
-          status: "Carry-on confirmed"
+          toCity: "LaGuardia (Term C) · 10:53 AM",
+          timeNote: "Lands 10:53 AM at LGA (rebooked earlier; 2h 38m nonstop)",
+          status: "Flight Rebooked / On Time"
         },
         {
-          label: "Return · Mon Dec 28",
+          label: "Return · Mon Dec 28 · DL 2019 (Airbus A321neo)",
           from: "JFK",
-          fromCity: "New York JFK",
+          fromCity: "New York JFK (Term 4) · 9:10 AM",
           to: "MCO",
-          toCity: "Orlando",
-          timeNote: "Departs ~9:00 AM (with Liz's parents)",
-          status: "Same morning flight as Dang parents"
+          toCity: "Orlando (Term B) · 12:13 PM",
+          timeNote: "Departs 9:10 AM from JFK Term 4 (3h 03m nonstop)",
+          status: "On Time · Same morning as Dang parents"
         }
       ]
     },
@@ -77,21 +77,21 @@ window.ITINERARY_DATA = {
       energyLevel: 35,
       sensoryLevel: "Low & Cozy",
       weatherHint: "36°F · Crisp Winter Day",
-      summary: "Quiet Christmas Day arrival and settling in at 301 W 53rd before Saturday's big family celebration.",
+      summary: "Mom lands at LGA at 10:53 AM (DL 1573, rebooked earlier) and settles in at 301 W 53rd before Saturday's big family celebration.",
       events: [
         {
           id: "fri-arrive",
-          time: "~12:00 PM",
+          time: "10:53 AM",
           category: "transit",
           flightId: "mom-flight",
-          title: "Mom Lands (LGA) & Arrives at 301 W 53rd",
-          meta: "FRI DEC 25 · ~12:00 PM · MCO → LGA",
-          location: "301 W 53rd St, Apt 25K",
-          mapsUrl: "https://maps.google.com/?q=301+W+53rd+St,+New+York,+NY+10019",
-          description: "Kim Chi Ton arrives from Orlando (MCO → LGA, Delta Conf GVVL23, carry-on only). Exact flight # / landing minute pending from Delta.",
+          title: "Mom Lands at LGA (DL 1573) → 301 W 53rd",
+          meta: "FRI DEC 25 · 10:53 AM · MCO 8:15A → LGA TERM C",
+          location: "LGA Term C → 301 W 53rd St",
+          mapsUrl: "https://maps.google.com/?q=LaGuardia+Airport+Terminal+C,+Queens,+NY",
+          description: "Kim Chi Ton lands on Delta DL 1573 (Airbus A321, Conf GVVL23, carry-on only) — note: Delta automatically rebooked this flight earlier (arriving 10:53 AM, at Apt 25K ~11:45 AM).",
           badge: "GVVL23",
           participants: ["lee", "ryan", "mom", "bear"],
-          tips: ["Carry-on only — quick curb pickup or cab from LGA", "Tap Flight Details to view confirmation GVVL23 & SkyMiles #", "Exit-right walk protocol if taking Bear out together"]
+          tips: ["DL 1573 departs MCO Term B at 8:15 AM, lands LGA Term C at 10:53 AM", "Carry-on only — quick pickup or cab to 301 W 53rd", "Exit-right walk protocol if taking Bear out together"]
         },
         {
           id: "fri-rest",
@@ -298,16 +298,16 @@ window.ITINERARY_DATA = {
         },
         {
           id: "mon-flight",
-          time: "9:00 AM",
+          time: "9:10 AM",
           category: "flight",
           flightId: "mom-flight",
-          title: "Mom & Dang Parents Fly Home (JFK → MCO)",
-          meta: "MON DEC 28 · 9:00 AM · DELTA GVVL23",
-          location: "JFK → Orlando (MCO)",
-          description: "Mom (Kim Chi Ton, Conf GVVL23) and Liz's parents depart on the same Monday morning flight.",
+          title: "Mom & Dang Parents Fly Home (DL 2019 · JFK → MCO)",
+          meta: "MON DEC 28 · 9:10 AM · JFK TERM 4 → MCO",
+          location: "JFK Term 4 → Orlando (MCO)",
+          description: "Mom (Kim Chi Ton, Delta DL 2019, Airbus A321neo, Conf GVVL23) departs JFK Terminal 4 at 9:10 AM and arrives MCO Terminal B at 12:13 PM.",
           badge: "GVVL23",
           participants: ["mom", "dangParents"],
-          tips: ["Delta Confirmation: GVVL23", "SkyMiles #9292837102"]
+          tips: ["Delta DL 2019 · Conf GVVL23", "SkyMiles #9292837102 · Carry-on only"]
         }
       ]
     }

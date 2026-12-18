@@ -318,7 +318,7 @@
       ${legsHtml}
       <div class="modal-actions">
         <button type="button" class="action-chip modal-copy-btn" data-code="${f.confirmation}">📋 Copy ${f.confirmation}</button>
-        <a class="action-chip" href="https://www.delta.com/mytrips/" target="_blank" rel="noopener">↗ Delta My Trips</a>
+        <a class="action-chip" href="https://www.delta.com/" target="_blank" rel="noopener">↗ Delta.com</a>
       </div>
     `;
 
