@@ -398,9 +398,32 @@ html, body {
   border-left: 4px solid var(--emerald);
   border-radius: var(--radius-lg);
   padding: 14px 16px;
+  overflow: hidden;
   backdrop-filter: blur(12px);
   cursor: pointer;
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.event-banner {
+  position: relative;
+  height: 118px;
+  margin: -14px -16px 11px;
+  overflow: hidden;
+  background: #0a101d;
+}
+
+.event-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.event-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 21, 37, 0.05) 35%, rgba(22, 32, 54, 0.92) 100%);
+  pointer-events: none;
 }
 
 .event-card[data-cat="flight"],

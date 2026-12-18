@@ -153,13 +153,18 @@
                   : "";
 
               const mins = ev.durationMins || 60;
-              const minH = Math.max(108, Math.round(mins * 1.15));
+              const minH = Math.max(215, Math.round(mins * 1.15) + 105);
               const durLabel = formatDuration(mins);
               const timeRange = ev.endTime ? `${ev.time} – ${ev.endTime}` : ev.time;
+              const imgSrc = `assets/activities/${ev.id}.jpg`;
 
               return `
                 <article class="event-card ${isExpanded ? "expanded" : ""}" data-eid="${ev.id}" data-cat="${ev.category}" style="min-height:${minH}px">
                   <div>
+                    <div class="event-banner">
+                      <img class="event-banner-img" src="${imgSrc}" alt="${ev.title}" loading="lazy" />
+                      <div class="event-banner-scrim"></div>
+                    </div>
                     <div class="event-meta-row">
                       <span class="event-meta">${ev.meta}</span>
                       <div style="display:flex;align-items:center;gap:6px">
