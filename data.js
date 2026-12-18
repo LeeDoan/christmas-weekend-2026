@@ -105,11 +105,11 @@ window.ITINERARY_DATA = {
       fullDate: "Friday, Dec 25",
       theme: "Christmas Day · Mom Arrives",
       hasDot: true,
-      energyLevel: 35,
-      energyBoxes: 2,
-      sensoryLevel: "Low & Cozy",
+      energyLevel: 45,
+      energyBoxes: 3,
+      sensoryLevel: "Festive & Relaxed",
       weatherHint: "36°F · Crisp Winter Day",
-      summary: "Mom lands at LGA at 10:53 AM (DL 1573, rebooked earlier) and settles in at 301 W 53rd before Saturday's big family celebration.",
+      summary: "Mom lands at LGA at 10:53 AM (DL 1573), settles in at 301 W 53rd, then a 2:00 PM Bear walk to 30 Rock & Bryant Park before Christmas dinner.",
       events: [
         {
           id: "fri-arrive",
@@ -127,14 +127,31 @@ window.ITINERARY_DATA = {
         },
         {
           id: "fri-rest",
-          time: "2:00 PM",
+          time: "12:00 PM",
           category: "home",
-          title: "Afternoon Rest & Holiday Downtime",
-          meta: "FRI DEC 25 · 2:00 PM · APT 25K",
+          title: "Settle In & Midday Rest at Home",
+          meta: "FRI DEC 25 · 12:00 PM · APT 25K",
           location: "301 W 53rd St, Apt 25K",
-          description: "Unpack, hot tea, and unhurried family catch-up at home while saving energy for Boxing Day.",
+          description: "Unpack, hot tea, and unhurried family catch-up at home before heading out for the afternoon Bear walk.",
           participants: ["lee", "ryan", "kathy", "mom", "bear"],
-          tips: ["Keep evening relaxed ahead of Saturday morning's full-house Christmas Morning"]
+          tips: ["Quick recharge ahead of 2:00 PM walk"]
+        },
+        {
+          id: "fri-bear-walk",
+          time: "2:00 PM",
+          category: "outdoors",
+          title: "Bear Walk · 30 Rock Tree & Bryant Park Village",
+          meta: "FRI DEC 25 · 2:00 PM · MIDTOWN",
+          location: "30 Rock Plaza → Bryant Park",
+          mapsUrl: "https://maps.google.com/?q=Rockefeller+Center+Christmas+Tree,+New+York,+NY",
+          description: "Christmas afternoon walk with Bearacles to see the Rockefeller Center Christmas Tree, then stroll down to Bryant Park's Winter Village.",
+          badge: "Christmas Walk",
+          participants: ["lee", "ryan", "kathy", "mom", "bear"],
+          tips: [
+            "Exit-right walk protocol on 53rd St with Bear",
+            "~10 min walk from 301 W 53rd to 30 Rock Plaza, then south to Bryant Park (42nd St)",
+            "Dress warmly (36°F) and mind Bear around busy holiday crowds"
+          ]
         },
         {
           id: "fri-dinner",
