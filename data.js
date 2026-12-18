@@ -81,16 +81,17 @@ window.ITINERARY_DATA = {
       events: [
         {
           id: "fri-arrive",
-          time: "12:00 PM",
+          time: "~12:00 PM",
           category: "transit",
-          title: "Mom Lands & Arrives at 301 W 53rd",
-          meta: "FRI DEC 25 · 12:00 PM · LGA → MIDTOWN WEST",
+          flightId: "mom-flight",
+          title: "Mom Lands (LGA) & Arrives at 301 W 53rd",
+          meta: "FRI DEC 25 · ~12:00 PM · MCO → LGA",
           location: "301 W 53rd St, Apt 25K",
           mapsUrl: "https://maps.google.com/?q=301+W+53rd+St,+New+York,+NY+10019",
-          description: "Kim Chi Ton arrives from Orlando (MCO → LGA, Delta Conf GVVL23, carry-on only). Settle in at Apt 25K.",
+          description: "Kim Chi Ton arrives from Orlando (MCO → LGA, Delta Conf GVVL23, carry-on only). Exact flight # / landing minute pending from Delta.",
           badge: "GVVL23",
           participants: ["lee", "ryan", "mom", "bear"],
-          tips: ["Carry-on only — quick curb pickup or cab from LGA", "Exit-right walk protocol if taking Bear out together"]
+          tips: ["Carry-on only — quick curb pickup or cab from LGA", "Tap Flight Details to view confirmation GVVL23 & SkyMiles #", "Exit-right walk protocol if taking Bear out together"]
         },
         {
           id: "fri-rest",
@@ -260,6 +261,7 @@ window.ITINERARY_DATA = {
           id: "sun-flight",
           time: "5:00 PM",
           category: "flight",
+          flightId: "lee-ryan-flight",
           title: "Flight DL 9357 / KLM KL 642 (JFK → AMS)",
           meta: "SUN DEC 27 · 5:00 PM · BOEING 787-10",
           location: "JFK → Amsterdam (AMS)",
@@ -298,6 +300,7 @@ window.ITINERARY_DATA = {
           id: "mon-flight",
           time: "9:00 AM",
           category: "flight",
+          flightId: "mom-flight",
           title: "Mom & Dang Parents Fly Home (JFK → MCO)",
           meta: "MON DEC 28 · 9:00 AM · DELTA GVVL23",
           location: "JFK → Orlando (MCO)",

@@ -61,7 +61,15 @@
       btn.addEventListener("click", () => {
         const pid = btn.dataset.pid;
         state.selectedParticipant = state.selectedParticipant === pid ? null : pid;
-        renderAll();
+        const flightModalBackdrop = document.getElementById("flightModalBackdrop");
+  document.getElementById("closeFlightModalBtn").addEventListener("click", () => {
+    flightModalBackdrop.classList.add("hidden");
+  });
+  flightModalBackdrop.addEventListener("click", (e) => {
+    if (e.target === flightModalBackdrop) flightModalBackdrop.classList.add("hidden");
+  });
+
+  renderAll();
       });
     });
 
@@ -102,7 +110,15 @@
         if (state.activeView !== "timeline") {
           setView("timeline");
         }
-        renderAll();
+        const flightModalBackdrop = document.getElementById("flightModalBackdrop");
+  document.getElementById("closeFlightModalBtn").addEventListener("click", () => {
+    flightModalBackdrop.classList.add("hidden");
+  });
+  flightModalBackdrop.addEventListener("click", (e) => {
+    if (e.target === flightModalBackdrop) flightModalBackdrop.classList.add("hidden");
+  });
+
+  renderAll();
       });
     });
   }
@@ -133,6 +149,9 @@
               const mapLink = ev.mapsUrl
                 ? `<a class="action-chip" href="${ev.mapsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 Open Maps</a>`
                 : "";
+              const flightBtn = ev.flightId
+                ? `<button type="button" class="action-chip open-flight-btn" data-fid="${ev.flightId}">✈ Flight Details</button>`
+                : "";
               const copyBtn =
                 ev.badge && (ev.badge === "GVVL23" || ev.badge === "GLSUGB")
                   ? `<button type="button" class="action-chip copy-conf" data-code="${ev.badge}">📋 Copy ${ev.badge}</button>`
@@ -142,7 +161,7 @@
                 <article class="event-card ${isExpanded ? "expanded" : ""}" data-eid="${ev.id}">
                   <div class="event-meta-row">
                     <span class="event-meta">${ev.meta}</span>
-                    ${ev.badge ? `<span class="event-badge">${ev.badge}</span>` : ""}
+                    ${ev.badge ? `<span class="event-badge ${ev.flightId ? "open-flight-btn" : ""}" ${ev.flightId ? `data-fid="${ev.flightId}"` : ""}>${ev.badge}</span>` : ""}
                   </div>
                   <div class="event-title-row">
                     <h3 class="event-title">${ev.title}</h3>
@@ -156,6 +175,7 @@
                   <div class="event-details">
                     ${tipsHtml ? `<ul class="tips-list">${tipsHtml}</ul>` : ""}
                     <div class="action-links">
+                      ${flightBtn}
                       ${mapLink}
                       ${copyBtn}
                     </div>
@@ -203,6 +223,72 @@
         showToast(`Copied confirmation ${code}`);
       });
     });
+
+    container.querySelectorAll(".open-flight-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openFlightModal(btn.dataset.fid);
+      });
+    });
+  }
+
+  function openFlightModal(flightId) {
+    const f = DATA.flights.find((item) => item.id === flightId);
+    if (!f) return;
+    document.getElementById("flightModalKicker").textContent = f.airline.toUpperCase();
+    document.getElementById("flightModalTitle").textContent = f.traveler;
+
+    const legsHtml = f.legs
+      .map(
+        (leg) => `
+      <div class="flight-leg">
+        <div class="leg-label">${leg.label}</div>
+        <div class="leg-route">
+          <div>
+            <div class="airport-code">${leg.from}</div>
+            <div class="airport-city">${leg.fromCity}</div>
+          </div>
+          <div class="flight-line">✈</div>
+          <div style="text-align:right">
+            <div class="airport-code">${leg.to}</div>
+            <div class="airport-city">${leg.toCity}</div>
+          </div>
+        </div>
+        <div class="leg-note">${leg.timeNote} · ${leg.status}</div>
+      </div>
+    `
+      )
+      .join("");
+
+    document.getElementById("flightModalBody").innerHTML = `
+      <div class="modal-meta-grid">
+        <div class="meta-tile">
+          <div class="meta-tile-label">Confirmation</div>
+          <div class="meta-tile-val">${f.confirmation}</div>
+        </div>
+        <div class="meta-tile">
+          <div class="meta-tile-label">${f.seats ? "Seats" : "Trip Type"}</div>
+          <div class="meta-tile-val">${f.seats || f.tripType}</div>
+        </div>
+        ${
+          f.skymiles
+            ? `<div class="meta-tile" style="grid-column:span 2"><div class="meta-tile-label">SkyMiles #</div><div class="meta-tile-val">${f.skymiles}</div></div>`
+            : ""
+        }
+      </div>
+      ${legsHtml}
+      <div class="modal-actions">
+        <button type="button" class="action-chip modal-copy-btn" data-code="${f.confirmation}">📋 Copy ${f.confirmation}</button>
+        <a class="action-chip" href="https://www.delta.com/mytrips/" target="_blank" rel="noopener">↗ Delta My Trips</a>
+      </div>
+    `;
+
+    document.querySelector(".modal-copy-btn")?.addEventListener("click", () => {
+      navigator.clipboard?.writeText(f.confirmation).catch(() => {});
+      showToast(`Copied confirmation ${f.confirmation}`);
+    });
+
+    document.getElementById("flightModalBackdrop").classList.remove("hidden");
   }
 
   function buildRouteSvg() {
@@ -435,7 +521,15 @@
 
   document.getElementById("clearFilterBtn").addEventListener("click", () => {
     state.selectedParticipant = null;
-    renderAll();
+    const flightModalBackdrop = document.getElementById("flightModalBackdrop");
+  document.getElementById("closeFlightModalBtn").addEventListener("click", () => {
+    flightModalBackdrop.classList.add("hidden");
+  });
+  flightModalBackdrop.addEventListener("click", (e) => {
+    if (e.target === flightModalBackdrop) flightModalBackdrop.classList.add("hidden");
+  });
+
+  renderAll();
   });
 
   const backdrop = document.getElementById("drawerBackdrop");
@@ -447,6 +541,14 @@
   });
   backdrop.addEventListener("click", (e) => {
     if (e.target === backdrop) backdrop.classList.add("hidden");
+  });
+
+  const flightModalBackdrop = document.getElementById("flightModalBackdrop");
+  document.getElementById("closeFlightModalBtn").addEventListener("click", () => {
+    flightModalBackdrop.classList.add("hidden");
+  });
+  flightModalBackdrop.addEventListener("click", (e) => {
+    if (e.target === flightModalBackdrop) flightModalBackdrop.classList.add("hidden");
   });
 
   renderAll();

@@ -78,6 +78,20 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Flight Details Modal Popup -->
+  <div class="modal-backdrop hidden" id="flightModalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="flightModalTitle">
+      <div class="drawer-header">
+        <div>
+          <span class="day-kicker" id="flightModalKicker">FLIGHT DETAILS</span>
+          <h2 id="flightModalTitle">Boarding &amp; Trip Info</h2>
+        </div>
+        <button id="closeFlightModalBtn" class="icon-close" type="button" aria-label="Close flight details">✕</button>
+      </div>
+      <div id="flightModalBody"></div>
+    </div>
+  </div>
+
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
