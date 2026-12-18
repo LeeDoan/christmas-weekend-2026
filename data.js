@@ -1,0 +1,330 @@
+window.ITINERARY_DATA = {
+  title: "NYC Christmas Weekend",
+  subtitle: "Dec 25 – Dec 28, 2026 · Doan & Dang-Crane Clan",
+  homeBase: {
+    name: "301 W 53rd St, Apt 25K",
+    neighborhood: "Hell's Kitchen / Midtown West",
+    mapsUrl: "https://maps.google.com/?q=301+W+53rd+St,+New+York,+NY+10019"
+  },
+  participants: [
+    { id: "lee", name: "Lee", initials: "L", color: "#38bdf8", role: "Host" },
+    { id: "ryan", name: "Ryan", initials: "R", color: "#818cf8", role: "Host" },
+    { id: "mom", name: "Mom (Kim Chi)", initials: "M", color: "#f472b6", role: "Guest of Honor" },
+    { id: "bear", name: "Bearacles", initials: "B", color: "#fb923c", role: "Good Boy" },
+    { id: "liz", name: "Liz", initials: "E", color: "#34d399", role: "Cousin" },
+    { id: "david", name: "David", initials: "D", color: "#a78bfa", role: "Cousin" },
+    { id: "linden", name: "Linden", initials: "Ln", color: "#fbbf24", role: "VIP Kiddo" },
+    { id: "dangParents", name: "Liz's Parents", initials: "LP", color: "#2dd4bf", role: "Family" },
+    { id: "wilson", name: "Wilson", initials: "W", color: "#f87171", role: "Family" }
+  ],
+  flights: [
+    {
+      id: "mom-flight",
+      traveler: "Kim Chi Ton (Mom)",
+      airline: "Delta Air Lines",
+      tripType: "Multi-City · Carry-On Only",
+      confirmation: "GVVL23",
+      skymiles: "9292837102",
+      legs: [
+        {
+          label: "Inbound · Fri Dec 25",
+          from: "MCO",
+          fromCity: "Orlando",
+          to: "LGA",
+          toCity: "LaGuardia, NY",
+          timeNote: "Lands ~12:00 PM at 301 W 53rd",
+          status: "Carry-on confirmed"
+        },
+        {
+          label: "Return · Mon Dec 28",
+          from: "JFK",
+          fromCity: "New York JFK",
+          to: "MCO",
+          toCity: "Orlando",
+          timeNote: "Departs ~9:00 AM (with Liz's parents)",
+          status: "Same morning flight as Dang parents"
+        }
+      ]
+    },
+    {
+      id: "lee-ryan-flight",
+      traveler: "Lee & Ryan Doan",
+      airline: "Delta DL 9357 (op. by KLM KL 642)",
+      tripType: "International · Boeing 787-10",
+      confirmation: "GLSUGB",
+      seats: "12H, 12K (Premium Comfort)",
+      legs: [
+        {
+          label: "Outbound · Sun Dec 27",
+          from: "JFK",
+          fromCity: "New York JFK",
+          to: "AMS",
+          toCity: "Amsterdam",
+          timeNote: "Departs 5:00 PM · Head to JFK ~1:00 PM",
+          status: "Confirmed · Premium Comfort"
+        }
+      ]
+    }
+  ],
+  days: [
+    {
+      id: "fri-25",
+      dow: "FRI",
+      dayNum: "25",
+      fullDate: "Friday, Dec 25",
+      theme: "Christmas Day · Mom Arrives",
+      hasDot: true,
+      energyLevel: 35,
+      sensoryLevel: "Low & Cozy",
+      weatherHint: "36°F · Crisp Winter Day",
+      summary: "Quiet Christmas Day arrival and settling in at 301 W 53rd before Saturday's big family celebration.",
+      events: [
+        {
+          id: "fri-arrive",
+          time: "12:00 PM",
+          category: "transit",
+          title: "Mom Lands & Arrives at 301 W 53rd",
+          meta: "FRI DEC 25 · 12:00 PM · LGA → MIDTOWN WEST",
+          location: "301 W 53rd St, Apt 25K",
+          mapsUrl: "https://maps.google.com/?q=301+W+53rd+St,+New+York,+NY+10019",
+          description: "Kim Chi Ton arrives from Orlando (MCO → LGA, Delta Conf GVVL23, carry-on only). Settle in at Apt 25K.",
+          badge: "GVVL23",
+          participants: ["lee", "ryan", "mom", "bear"],
+          tips: ["Carry-on only — quick curb pickup or cab from LGA", "Exit-right walk protocol if taking Bear out together"]
+        },
+        {
+          id: "fri-rest",
+          time: "2:00 PM",
+          category: "home",
+          title: "Afternoon Rest & Holiday Downtime",
+          meta: "FRI DEC 25 · 2:00 PM · APT 25K",
+          location: "301 W 53rd St, Apt 25K",
+          description: "Unpack, hot tea, and unhurried family catch-up at home while saving energy for Boxing Day.",
+          participants: ["lee", "ryan", "mom", "bear"],
+          tips: ["Keep evening relaxed ahead of Saturday morning's full-house Christmas Morning"]
+        },
+        {
+          id: "fri-dinner",
+          time: "6:30 PM",
+          category: "dining",
+          title: "Christmas Dinner",
+          meta: "FRI DEC 25 · 6:30 PM · HOME / MIDTOWN",
+          location: "Midtown West (Home or Nearby)",
+          description: "Cozy Christmas evening dinner for Lee, Ryan, and Mom.",
+          participants: ["lee", "ryan", "mom"],
+          tips: ["Confirm if dining in or reserving a quiet Christmas Day spot nearby"]
+        }
+      ]
+    },
+    {
+      id: "sat-26",
+      dow: "SAT",
+      dayNum: "26",
+      fullDate: "Saturday, Dec 26",
+      theme: "Boxing Day · Family Christmas Morning",
+      hasDot: true,
+      energyLevel: 90,
+      sensoryLevel: "Linden-Aware Pacing",
+      weatherHint: "38°F · Clear & Brisk",
+      summary: "Main family celebration! Christmas Morning at 301 W 53rd with the whole crew, followed by RiseNYC and Dim Sum.",
+      events: [
+        {
+          id: "sat-bear",
+          time: "8:30 AM",
+          category: "outdoors",
+          title: "Central Park Morning Walk with Bear",
+          meta: "SAT DEC 26 · 8:30 AM · CENTRAL PARK",
+          location: "Central Park South / Columbus Circle",
+          mapsUrl: "https://maps.google.com/?q=Columbus+Circle,+New+York,+NY",
+          description: "Brisk morning stroll with Bearacles before the cousins arrive.",
+          participants: ["lee", "ryan", "mom", "bear"],
+          tips: ["Remember Bear's exit-right protocol on 53rd St", "Return by 9:45 AM to prep for guests"]
+        },
+        {
+          id: "sat-xmas",
+          time: "10:00 AM",
+          category: "family",
+          title: "Family \"Christmas Morning\" & Gift Exchange",
+          meta: "SAT DEC 26 · 10:00 AM · 301 W 53RD",
+          location: "301 W 53rd St, Apt 25K",
+          mapsUrl: "https://maps.google.com/?q=301+W+53rd+St,+New+York,+NY+10019",
+          description: "Everyone gathers at Lee & Ryan's for Christmas Morning! Tree, coffee, pastries, and gift exchange with Liz, David, Linden, Liz's parents, and Wilson.",
+          badge: "Main Event",
+          participants: ["lee", "ryan", "mom", "bear", "liz", "david", "linden", "dangParents", "wilson"],
+          tips: [
+            "Linden note: Familiar faces only — keep the pace warm and low-pressure",
+            "Save grown-up games for evening after Linden's bedtime so he doesn't feel left out",
+            "Liz & David are bringing Christmas gifts they held from Dec 19"
+          ]
+        },
+        {
+          id: "sat-risenyc",
+          time: "1:00 PM",
+          category: "activity",
+          title: "RiseNYC in Times Square",
+          meta: "SAT DEC 26 · 1:00 PM · TIMES SQUARE",
+          location: "RiseNY · 160 W 45th St",
+          mapsUrl: "https://maps.google.com/?q=RiseNY+160+W+45th+St,+New+York,+NY",
+          description: "Immersive NYC museum & soaring flying-theater ride over the skyline. Easy walk down from 53rd St.",
+          badge: "Book Tickets",
+          participants: ["lee", "ryan", "mom", "liz", "david", "linden", "dangParents", "wilson"],
+          tips: ["~10 min walk from 301 W 53rd", "Check timed-entry availability for group of 8"]
+        },
+        {
+          id: "sat-dimsum",
+          time: "2:30 PM",
+          category: "dining",
+          title: "Late Lunch · Dim Sum",
+          meta: "SAT DEC 26 · 2:30 PM · MIDTOWN / CHINATOWN",
+          location: "Dim Sum Spot (TBD)",
+          mapsUrl: "https://maps.google.com/?q=Dim+Sum+Midtown+Manhattan",
+          description: "Family-style late lunch after RiseNYC. Ideal for sharing plates across a big group.",
+          badge: "Spot TBD",
+          participants: ["lee", "ryan", "mom", "liz", "david", "linden", "dangParents", "wilson"],
+          tips: ["Consider Dim Sum Palace (W 46th/56th) for quick walkability, or Chinatown if taking cabs"]
+        },
+        {
+          id: "sat-hang",
+          time: "5:00 PM",
+          category: "home",
+          title: "Evening Hang & Late Game Night",
+          meta: "SAT DEC 26 · 5:00 PM · 301 W 53RD / DANG-CRANE",
+          location: "301 W 53rd or Dang-Crane Residence",
+          description: "Afternoon decompression and relaxed evening hang. Grown-up board/card games start once Linden is asleep.",
+          participants: ["lee", "ryan", "mom", "liz", "david", "linden", "dangParents", "wilson"],
+          tips: ["Flexible based on Linden's energy & Mom's rest needs"]
+        }
+      ]
+    },
+    {
+      id: "sun-27",
+      dow: "SUN",
+      dayNum: "27",
+      fullDate: "Sunday, Dec 27",
+      theme: "Blue Man Group & JFK Departure",
+      hasDot: true,
+      energyLevel: 65,
+      sensoryLevel: "Timed Transitions",
+      weatherHint: "39°F · Partly Cloudy",
+      summary: "Morning breakfast with Mom, 9:30 AM hand-off for Blue Man Group, then Lee & Ryan head to JFK for Amsterdam.",
+      events: [
+        {
+          id: "sun-breakfast",
+          time: "8:15 AM",
+          category: "dining",
+          title: "Morning Breakfast with Mom",
+          meta: "SUN DEC 27 · 8:15 AM · MIDTOWN WEST",
+          location: "Home or Neighborhood Cafe",
+          description: "Unhurried breakfast together before heading to Liz & David's. (Liz's group is skipping group breakfast to keep morning calm.)",
+          participants: ["lee", "ryan", "mom"],
+          tips: ["Pack Mom's overnight bag if she's staying at Liz's Sunday night ahead of Mon 9 AM flight"]
+        },
+        {
+          id: "sun-dropoff",
+          time: "9:30 AM",
+          category: "transit",
+          title: "Drop Mom at Liz & David's",
+          meta: "SUN DEC 27 · 9:30 AM · DANG-CRANE HOME",
+          location: "Liz & David's Residence",
+          description: "Drop-off by 9:30 AM sharp so the group has plenty of buffer to reach Astor Place by 10:30 AM.",
+          badge: "Hard Cutoff",
+          participants: ["lee", "mom", "liz", "david", "dangParents", "wilson"],
+          tips: ["Target arrival at Liz & David's: 9:30 AM"]
+        },
+        {
+          id: "sun-bluemangroup",
+          time: "11:00 AM",
+          category: "activity",
+          title: "Blue Man Group Holiday Tour",
+          meta: "SUN DEC 27 · 11:00 AM · ASTOR PLACE",
+          location: "Astor Place Theatre · 434 Lafayette St",
+          mapsUrl: "https://maps.google.com/?q=Astor+Place+Theatre+434+Lafayette+St,+New+York,+NY",
+          description: "Matinee show with David, Liz, Wilson, and Liz's parents. Mom's seat is right next to David & Liz in Orchestra Row S.",
+          badge: "Orch · Row S",
+          participants: ["mom", "liz", "david", "dangParents", "wilson"],
+          tips: ["Arrive by 10:30 AM for seating", "Orchestra Section, Row S confirmed by David"]
+        },
+        {
+          id: "sun-jfk",
+          time: "1:00 PM",
+          category: "transit",
+          title: "Lee & Ryan Head to JFK Airport",
+          meta: "SUN DEC 27 · 1:00 PM · MIDTOWN → JFK",
+          location: "JFK International Airport",
+          mapsUrl: "https://maps.google.com/?q=JFK+International+Airport,+Queens,+NY",
+          description: "Leave Manhattan around 1:00 PM for international check-in, bags, and lounge time before the 5:00 PM flight.",
+          participants: ["lee", "ryan"],
+          tips: ["Confirm Bear's care/boarding handoff before departing 301 W 53rd"]
+        },
+        {
+          id: "sun-flight",
+          time: "5:00 PM",
+          category: "flight",
+          title: "Flight DL 9357 / KLM KL 642 (JFK → AMS)",
+          meta: "SUN DEC 27 · 5:00 PM · BOEING 787-10",
+          location: "JFK → Amsterdam (AMS)",
+          description: "Delta DL 9357 operated by KLM KL 642. Confirmation GLSUGB · Seats 12H, 12K (Premium Comfort).",
+          badge: "GLSUGB",
+          participants: ["lee", "ryan"],
+          tips: ["Confirmation: GLSUGB", "Seats: 12H, 12K (Premium Comfort)", "Arrives AMS Mon Dec 28"]
+        }
+      ]
+    },
+    {
+      id: "mon-28",
+      dow: "MON",
+      dayNum: "28",
+      fullDate: "Monday, Dec 28",
+      theme: "Return Flights Home",
+      hasDot: false,
+      energyLevel: 25,
+      sensoryLevel: "Early Departure",
+      weatherHint: "37°F · Morning Chill",
+      summary: "Mom and Liz's parents fly home together on the 9:00 AM morning flight.",
+      events: [
+        {
+          id: "mon-prep",
+          time: "7:00 AM",
+          category: "transit",
+          title: "Morning Airport Departure Prep",
+          meta: "MON DEC 28 · 7:00 AM · TO JFK",
+          location: "JFK Airport",
+          mapsUrl: "https://maps.google.com/?q=JFK+International+Airport,+Queens,+NY",
+          description: "Mom can head to Liz & David's beforehand or travel directly with Liz's parents to JFK. Carry-on only.",
+          participants: ["mom", "dangParents"],
+          tips: ["Carry-on only — no checked bag drop needed"]
+        },
+        {
+          id: "mon-flight",
+          time: "9:00 AM",
+          category: "flight",
+          title: "Mom & Dang Parents Fly Home (JFK → MCO)",
+          meta: "MON DEC 28 · 9:00 AM · DELTA GVVL23",
+          location: "JFK → Orlando (MCO)",
+          description: "Mom (Kim Chi Ton, Conf GVVL23) and Liz's parents depart on the same Monday morning flight.",
+          badge: "GVVL23",
+          participants: ["mom", "dangParents"],
+          tips: ["Delta Confirmation: GVVL23", "SkyMiles #9292837102"]
+        }
+      ]
+    }
+  ],
+  routeNodes: [
+    { id: "home", label: "301 W 53rd", sub: "Home Base", x: 110, y: 80, days: ["FRI 25", "SAT 26"] },
+    { id: "park", label: "Central Park", sub: "Bear Walk", x: 205, y: 40, days: ["SAT 26"] },
+    { id: "tsq", label: "Times Square", sub: "RiseNYC", x: 120, y: 145, days: ["SAT 26"] },
+    { id: "dimsum", label: "Dim Sum", sub: "Late Lunch", x: 215, y: 155, days: ["SAT 26"] },
+    { id: "astor", label: "Astor Place", sub: "Blue Man", x: 165, y: 215, days: ["SUN 27"] },
+    { id: "airports", label: "LGA / JFK", sub: "Flights", x: 300, y: 115, days: ["FRI 25", "SUN 27", "MON 28"] }
+  ],
+  checklist: [
+    { id: "c1", text: "Check in Mom's Delta flight (GVVL23 · Thu Dec 24)", cat: "Flights", done: false },
+    { id: "c2", text: "Check in Lee & Ryan DL 9357 / KL 642 (GLSUGB · Sat Dec 26)", cat: "Flights", done: false },
+    { id: "c3", text: "Wrap & stage gifts under tree for Boxing Day Christmas Morning", cat: "Hosting", done: false },
+    { id: "c4", text: "Prep Linden-friendly quiet corner & snacks for Sat morning", cat: "Hosting", done: false },
+    { id: "c5", text: "Book RiseNYC timed tickets for Sat Dec 26 (1:00 PM)", cat: "Tickets", done: false },
+    { id: "c6", text: "Pick & reserve Dim Sum spot for Sat Dec 26 (2:30 PM)", cat: "Dining", done: false },
+    { id: "c7", text: "Confirm Bearacles care plan for Sun Dec 27 departure", cat: "Bear", done: false },
+    { id: "c8", text: "Confirm Mom's Sunday morning drop-off (9:30 AM at Liz & David's)", cat: "Logistics", done: false }
+  ]
+};

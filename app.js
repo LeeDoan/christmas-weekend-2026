@@ -1,0 +1,453 @@
+(() => {
+  const DATA = window.ITINERARY_DATA;
+  const STORAGE_KEY = "doan_xmas_2026_checklist_v1";
+
+  const state = {
+    activeDayId: "sat-26",
+    activeView: "timeline",
+    selectedParticipant: null,
+    expandedEvents: new Set(["sat-xmas"]),
+    checklist: loadChecklist()
+  };
+
+  function loadChecklist() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (Array.isArray(saved) && saved.length === DATA.checklist.length) {
+        return saved;
+      }
+    } catch (_) {}
+    return DATA.checklist.map((item) => ({ ...item }));
+  }
+
+  function saveChecklist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.checklist));
+    } catch (_) {}
+  }
+
+  function getParticipant(id) {
+    return DATA.participants.find((p) => p.id === id);
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.classList.add("hidden"), 2000);
+  }
+
+  function renderAvatars() {
+    const strip = document.getElementById("avatarStrip");
+    strip.innerHTML = DATA.participants
+      .map((p) => {
+        const isActive = state.selectedParticipant === p.id;
+        const isDimmed = state.selectedParticipant && !isActive;
+        return `
+          <button
+            type="button"
+            class="avatar-btn ${isActive ? "active" : ""} ${isDimmed ? "dimmed" : ""}"
+            style="background:${p.color}"
+            title="${p.name} (${p.role})"
+            data-pid="${p.id}"
+            aria-pressed="${isActive}"
+          >${p.initials}</button>
+        `;
+      })
+      .join("");
+
+    strip.querySelectorAll(".avatar-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pid = btn.dataset.pid;
+        state.selectedParticipant = state.selectedParticipant === pid ? null : pid;
+        renderAll();
+      });
+    });
+
+    const banner = document.getElementById("filterBanner");
+    const label = document.getElementById("filterLabel");
+    if (state.selectedParticipant) {
+      const person = getParticipant(state.selectedParticipant);
+      label.textContent = `Showing events for ${person.name}`;
+      banner.classList.remove("hidden");
+    } else {
+      banner.classList.add("hidden");
+    }
+  }
+
+  function renderDateStrip() {
+    const strip = document.getElementById("dateStrip");
+    strip.innerHTML = DATA.days
+      .map((day) => {
+        const isActive = day.id === state.activeDayId;
+        return `
+          <button
+            type="button"
+            class="date-pill ${isActive ? "active" : ""}"
+            data-day="${day.id}"
+            aria-current="${isActive ? "date" : "false"}"
+          >
+            <span class="dow">${day.dow}</span>
+            <span class="num">${day.dayNum}</span>
+            ${day.hasDot ? '<span class="date-dot" aria-hidden="true"></span>' : ""}
+          </button>
+        `;
+      })
+      .join("");
+
+    strip.querySelectorAll(".date-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeDayId = btn.dataset.day;
+        if (state.activeView !== "timeline") {
+          setView("timeline");
+        }
+        renderAll();
+      });
+    });
+  }
+
+  function renderTimeline() {
+    const container = document.getElementById("timelineView");
+    const day = DATA.days.find((d) => d.id === state.activeDayId) || DATA.days[0];
+
+    const filteredEvents = state.selectedParticipant
+      ? day.events.filter((ev) => ev.participants.includes(state.selectedParticipant))
+      : day.events;
+
+    const eventsHtml =
+      filteredEvents.length > 0
+        ? filteredEvents
+            .map((ev) => {
+              const isExpanded = state.expandedEvents.has(ev.id);
+              const avatarsHtml = ev.participants
+                .map((pid) => {
+                  const p = getParticipant(pid);
+                  return p
+                    ? `<span class="mini-avatar" style="background:${p.color}" title="${p.name}">${p.initials}</span>`
+                    : "";
+                })
+                .join("");
+
+              const tipsHtml = (ev.tips || []).map((t) => `<li>${t}</li>`).join("");
+              const mapLink = ev.mapsUrl
+                ? `<a class="action-chip" href="${ev.mapsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 Open Maps</a>`
+                : "";
+              const copyBtn =
+                ev.badge && (ev.badge === "GVVL23" || ev.badge === "GLSUGB")
+                  ? `<button type="button" class="action-chip copy-conf" data-code="${ev.badge}">📋 Copy ${ev.badge}</button>`
+                  : "";
+
+              return `
+                <article class="event-card ${isExpanded ? "expanded" : ""}" data-eid="${ev.id}">
+                  <div class="event-meta-row">
+                    <span class="event-meta">${ev.meta}</span>
+                    ${ev.badge ? `<span class="event-badge">${ev.badge}</span>` : ""}
+                  </div>
+                  <div class="event-title-row">
+                    <h3 class="event-title">${ev.title}</h3>
+                    <span class="expand-chevron" aria-hidden="true">▾</span>
+                  </div>
+                  <p class="event-desc">${ev.description}</p>
+                  <div class="event-footer">
+                    <div class="mini-avatars">${avatarsHtml}</div>
+                    <span class="event-loc-pill">${ev.location}</span>
+                  </div>
+                  <div class="event-details">
+                    ${tipsHtml ? `<ul class="tips-list">${tipsHtml}</ul>` : ""}
+                    <div class="action-links">
+                      ${mapLink}
+                      ${copyBtn}
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join("")
+        : `<div class="day-hero"><p class="day-summary">No scheduled events on ${day.fullDate} for this family member.</p></div>`;
+
+    container.innerHTML = `
+      <div class="day-hero">
+        <div class="day-hero-top">
+          <span class="day-kicker">${day.fullDate}</span>
+          <span class="weather-chip">${day.weatherHint}</span>
+        </div>
+        <h2 class="day-theme">${day.theme}</h2>
+        <p class="day-summary">${day.summary}</p>
+        <div class="rhythm-bar-wrap">
+          <span>Energy</span>
+          <div class="rhythm-track"><div class="rhythm-fill" style="width:${day.energyLevel}%"></div></div>
+          <span>${day.sensoryLevel}</span>
+        </div>
+      </div>
+      <div class="timeline-list">${eventsHtml}</div>
+    `;
+
+    container.querySelectorAll(".event-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const eid = card.dataset.eid;
+        if (state.expandedEvents.has(eid)) {
+          state.expandedEvents.delete(eid);
+        } else {
+          state.expandedEvents.add(eid);
+        }
+        card.classList.toggle("expanded");
+      });
+    });
+
+    container.querySelectorAll(".copy-conf").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const code = btn.dataset.code;
+        navigator.clipboard?.writeText(code).catch(() => {});
+        showToast(`Copied confirmation ${code}`);
+      });
+    });
+  }
+
+  function buildRouteSvg() {
+    const nodes = DATA.routeNodes;
+    const links = [
+      ["airports", "home"],
+      ["home", "park"],
+      ["home", "tsq"],
+      ["tsq", "dimsum"],
+      ["home", "astor"],
+      ["astor", "airports"]
+    ];
+
+    const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+    const linesHtml = links
+      .map(([a, b]) => {
+        const n1 = byId[a];
+        const n2 = byId[b];
+        return `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="rgba(56,189,248,0.35)" stroke-width="2" stroke-dasharray="4 4" />`;
+      })
+      .join("");
+
+    const nodesHtml = nodes
+      .map(
+        (n) => `
+      <g class="route-node" data-days="${n.days.join(", ")}" style="cursor:pointer">
+        <circle cx="${n.x}" cy="${n.y}" r="14" fill="#151f35" stroke="#fbbf24" stroke-width="2" />
+        <circle cx="${n.x}" cy="${n.y}" r="4.5" fill="#34d399" />
+        <text x="${n.x}" y="${n.y + 25}" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700" font-family="Outfit, sans-serif">${n.label}</text>
+        <text x="${n.x}" y="${n.y + 36}" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif">${n.sub}</text>
+      </g>
+    `
+      )
+      .join("");
+
+    return `
+      <svg viewBox="0 0 360 260" role="img" aria-label="NYC Weekend Neighborhood Route Map">
+        <defs>
+          <radialGradient id="nycGlow" cx="42%" cy="48%" r="55%">
+            <stop offset="0%" stop-color="rgba(52,211,153,0.14)" />
+            <stop offset="100%" stop-color="rgba(14,21,37,0)" />
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="360" height="260" fill="url(#nycGlow)" rx="12" />
+        ${linesHtml}
+        ${nodesHtml}
+      </svg>
+    `;
+  }
+
+  function buildRhythmSvg() {
+    const barW = 48;
+    const gap = 30;
+    const startX = 40;
+    const baseY = 128;
+    const maxH = 88;
+
+    const bars = DATA.days
+      .map((d, i) => {
+        const x = startX + i * (barW + gap);
+        const h = Math.round((d.energyLevel / 100) * maxH);
+        const y = baseY - h;
+        return `
+        <g>
+          <rect x="${x}" y="${baseY - maxH}" width="${barW}" height="${maxH}" rx="10" fill="rgba(255,255,255,0.05)" />
+          <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="10" fill="${d.id === "sat-26" ? "#fbbf24" : "#34d399"}" />
+          <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">${d.energyLevel}%</text>
+          <text x="${x + barW / 2}" y="${baseY + 16}" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">${d.dow} ${d.dayNum}</text>
+        </g>
+      `;
+      })
+      .join("");
+
+    return `
+      <svg viewBox="0 0 360 156" role="img" aria-label="Weekend Activity Rhythm Chart">
+        ${bars}
+      </svg>
+    `;
+  }
+
+  function renderOverview() {
+    const container = document.getElementById("overviewView");
+
+    const flightsHtml = DATA.flights
+      .map((f) => {
+        const legsHtml = f.legs
+          .map(
+            (leg) => `
+          <div class="flight-leg">
+            <div class="leg-label">${leg.label}</div>
+            <div class="leg-route">
+              <div>
+                <div class="airport-code">${leg.from}</div>
+                <div class="airport-city">${leg.fromCity}</div>
+              </div>
+              <div class="flight-line">✈</div>
+              <div style="text-align:right">
+                <div class="airport-code">${leg.to}</div>
+                <div class="airport-city">${leg.toCity}</div>
+              </div>
+            </div>
+            <div class="leg-note">${leg.timeNote} · ${leg.status}</div>
+          </div>
+        `
+          )
+          .join("");
+
+        return `
+          <div class="flight-card">
+            <div class="flight-top">
+              <div>
+                <div class="flight-traveler">${f.traveler}</div>
+                <div class="flight-airline">${f.airline} · ${f.tripType}</div>
+              </div>
+              <button type="button" class="conf-btn" data-code="${f.confirmation}">
+                ${f.confirmation} ⧉
+              </button>
+            </div>
+            ${f.seats ? `<div class="leg-note" style="margin-top:0;margin-bottom:4px">Seats: ${f.seats}</div>` : ""}
+            ${f.skymiles ? `<div class="leg-note" style="margin-top:0;margin-bottom:4px">SkyMiles: #${f.skymiles}</div>` : ""}
+            ${legsHtml}
+          </div>
+        `;
+      })
+      .join("");
+
+    container.innerHTML = `
+      <div class="overview-stack">
+        <div class="graphic-card">
+          <div class="card-heading">
+            <h2>Flight &amp; Boarding Cards</h2>
+            <span class="card-tag">Verified Records</span>
+          </div>
+          ${flightsHtml}
+        </div>
+
+        <div class="graphic-card">
+          <div class="card-heading">
+            <h2>NYC Neighborhood Route</h2>
+            <span class="card-tag">Interactive Nodes</span>
+          </div>
+          <div class="svg-wrap">${buildRouteSvg()}</div>
+          <p class="route-caption" id="routeCaption">Tap any stop to see which days visit it.</p>
+        </div>
+
+        <div class="graphic-card">
+          <div class="card-heading">
+            <h2>Weekend Energy &amp; Pacing</h2>
+            <span class="card-tag">Linden-Aware</span>
+          </div>
+          <div class="svg-wrap">${buildRhythmSvg()}</div>
+          <p class="route-caption">Saturday peaks with Boxing Day Christmas Morning &amp; RiseNYC; Friday &amp; Monday stay gentle.</p>
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll(".conf-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const code = btn.dataset.code;
+        navigator.clipboard?.writeText(code).catch(() => {});
+        showToast(`Copied confirmation ${code}`);
+      });
+    });
+
+    container.querySelectorAll(".route-node").forEach((node) => {
+      node.addEventListener("click", () => {
+        const label = node.querySelector("text")?.textContent || "";
+        const days = node.dataset.days;
+        const cap = document.getElementById("routeCaption");
+        if (cap) cap.textContent = `${label} · Active on ${days}`;
+      });
+    });
+  }
+
+  function renderChecklist() {
+    const list = document.getElementById("checklistItems");
+    const doneCount = state.checklist.filter((c) => c.done).length;
+    const total = state.checklist.length;
+    document.getElementById("checklistBadge").textContent = `${doneCount}/${total}`;
+    document.getElementById("checklistProgress").style.width = `${Math.round((doneCount / total) * 100)}%`;
+
+    list.innerHTML = state.checklist
+      .map(
+        (item) => `
+      <li class="check-item ${item.done ? "done" : ""}" data-cid="${item.id}">
+        <span class="check-box">${item.done ? "✓" : ""}</span>
+        <span class="check-text">${item.text}</span>
+        <span class="check-cat">${item.cat}</span>
+      </li>
+    `
+      )
+      .join("");
+
+    list.querySelectorAll(".check-item").forEach((li) => {
+      li.addEventListener("click", () => {
+        const cid = li.dataset.cid;
+        const target = state.checklist.find((c) => c.id === cid);
+        if (target) {
+          target.done = !target.done;
+          saveChecklist();
+          renderChecklist();
+        }
+      });
+    });
+  }
+
+  function setView(viewName) {
+    state.activeView = viewName;
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      const isMatch = btn.dataset.view === viewName;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-selected", String(isMatch));
+    });
+    document.getElementById("timelineView").classList.toggle("hidden", viewName !== "timeline");
+    document.getElementById("overviewView").classList.toggle("hidden", viewName !== "overview");
+  }
+
+  function renderAll() {
+    renderAvatars();
+    renderDateStrip();
+    renderTimeline();
+    renderOverview();
+    renderChecklist();
+  }
+
+  // Event Wiring
+  document.querySelectorAll(".seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setView(btn.dataset.view));
+  });
+
+  document.getElementById("clearFilterBtn").addEventListener("click", () => {
+    state.selectedParticipant = null;
+    renderAll();
+  });
+
+  const backdrop = document.getElementById("drawerBackdrop");
+  document.getElementById("openChecklistBtn").addEventListener("click", () => {
+    backdrop.classList.remove("hidden");
+  });
+  document.getElementById("closeChecklistBtn").addEventListener("click", () => {
+    backdrop.classList.add("hidden");
+  });
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) backdrop.classList.add("hidden");
+  });
+
+  renderAll();
+})();
