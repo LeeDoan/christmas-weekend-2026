@@ -59,17 +59,7 @@
 
     strip.querySelectorAll(".avatar-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const pid = btn.dataset.pid;
-        state.selectedParticipant = state.selectedParticipant === pid ? null : pid;
-        const flightModalBackdrop = document.getElementById("flightModalBackdrop");
-  document.getElementById("closeFlightModalBtn").addEventListener("click", () => {
-    flightModalBackdrop.classList.add("hidden");
-  });
-  flightModalBackdrop.addEventListener("click", (e) => {
-    if (e.target === flightModalBackdrop) flightModalBackdrop.classList.add("hidden");
-  });
-
-  renderAll();
+        openCrewModal();
       });
     });
 
@@ -169,7 +159,7 @@
                   </div>
                   <p class="event-desc">${ev.description}</p>
                   <div class="event-footer">
-                    <div class="mini-avatars">${avatarsHtml}</div>
+                    <div class="mini-avatars" data-eids="${ev.participants.join(",")}" title="Tap to see who's attending">${avatarsHtml}</div>
                     <span class="event-loc-pill">${ev.location}</span>
                   </div>
                   <div class="event-details">
@@ -230,6 +220,55 @@
         openFlightModal(btn.dataset.fid);
       });
     });
+
+    container.querySelectorAll(".mini-avatars").forEach((cluster) => {
+      cluster.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const ids = (cluster.dataset.eids || "").split(",").filter(Boolean);
+        openCrewModal(ids);
+      });
+    });
+  }
+
+  function openCrewModal(subsetIds = null) {
+    const listEl = document.getElementById("crewList");
+    const titleEl = document.getElementById("crewModalTitle");
+    const people =
+      Array.isArray(subsetIds) && subsetIds.length > 0
+        ? DATA.participants.filter((p) => subsetIds.includes(p.id))
+        : DATA.participants;
+
+    titleEl.textContent =
+      Array.isArray(subsetIds) && subsetIds.length > 0
+        ? `Attending (${people.length})`
+        : `Weekend Crew (${people.length})`;
+
+    listEl.innerHTML = people
+      .map((p) => {
+        const isActive = state.selectedParticipant === p.id;
+        return `
+          <li class="crew-row ${isActive ? "active" : ""}" data-pid="${p.id}">
+            <span class="crew-avatar" style="background:${p.color}">${p.initials}</span>
+            <div class="crew-info">
+              <div class="crew-name">${p.name}</div>
+              <div class="crew-role">${p.role}</div>
+            </div>
+            <span class="crew-filter-tag">${isActive ? "Filtering ✓" : "Filter"}</span>
+          </li>
+        `;
+      })
+      .join("");
+
+    listEl.querySelectorAll(".crew-row").forEach((row) => {
+      row.addEventListener("click", () => {
+        const pid = row.dataset.pid;
+        state.selectedParticipant = state.selectedParticipant === pid ? null : pid;
+        document.getElementById("crewModalBackdrop").classList.add("hidden");
+        renderAll();
+      });
+    });
+
+    document.getElementById("crewModalBackdrop").classList.remove("hidden");
   }
 
   function openFlightModal(flightId) {
@@ -521,15 +560,7 @@
 
   document.getElementById("clearFilterBtn").addEventListener("click", () => {
     state.selectedParticipant = null;
-    const flightModalBackdrop = document.getElementById("flightModalBackdrop");
-  document.getElementById("closeFlightModalBtn").addEventListener("click", () => {
-    flightModalBackdrop.classList.add("hidden");
-  });
-  flightModalBackdrop.addEventListener("click", (e) => {
-    if (e.target === flightModalBackdrop) flightModalBackdrop.classList.add("hidden");
-  });
-
-  renderAll();
+    renderAll();
   });
 
   const backdrop = document.getElementById("drawerBackdrop");
@@ -549,6 +580,19 @@
   });
   flightModalBackdrop.addEventListener("click", (e) => {
     if (e.target === flightModalBackdrop) flightModalBackdrop.classList.add("hidden");
+  });
+
+  const crewModalBackdrop = document.getElementById("crewModalBackdrop");
+  document.getElementById("closeCrewModalBtn").addEventListener("click", () => {
+    crewModalBackdrop.classList.add("hidden");
+  });
+  document.getElementById("crewShowAllBtn").addEventListener("click", () => {
+    state.selectedParticipant = null;
+    crewModalBackdrop.classList.add("hidden");
+    renderAll();
+  });
+  crewModalBackdrop.addEventListener("click", (e) => {
+    if (e.target === crewModalBackdrop) crewModalBackdrop.classList.add("hidden");
   });
 
   renderAll();

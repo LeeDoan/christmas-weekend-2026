@@ -841,6 +841,78 @@ html, body {
   margin-top: 14px;
 }
 
+/* Crew Roster List */
+.crew-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.crew-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.crew-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-strong);
+}
+
+.crew-row.active {
+  border-color: var(--sky);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.crew-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #0e1525;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.crew-info {
+  flex: 1;
+}
+
+.crew-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--cream);
+}
+
+.crew-role {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.crew-filter-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--emerald);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mini-avatars {
+  cursor: pointer;
+}
+
 .hidden { display: none !important; }
 
 @media (min-width: 720px) {

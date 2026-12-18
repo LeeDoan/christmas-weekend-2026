@@ -7,14 +7,14 @@ window.ITINERARY_DATA = {
     mapsUrl: "https://maps.google.com/?q=301+W+53rd+St,+New+York,+NY+10019"
   },
   participants: [
-    { id: "lee", name: "Lee", initials: "L", color: "#38bdf8", role: "Host" },
-    { id: "ryan", name: "Ryan", initials: "R", color: "#818cf8", role: "Host" },
-    { id: "mom", name: "Mom (Kim Chi)", initials: "M", color: "#f472b6", role: "Guest of Honor" },
+    { id: "lee", name: "Lee Doan", initials: "L", color: "#38bdf8", role: "Host" },
+    { id: "ryan", name: "Ryan Doan", initials: "R", color: "#818cf8", role: "Host" },
+    { id: "mom", name: "Kim Chi Ton (Mom)", initials: "M", color: "#f472b6", role: "Guest of Honor" },
     { id: "bear", name: "Bearacles", initials: "B", color: "#fb923c", role: "Good Boy" },
-    { id: "liz", name: "Liz", initials: "E", color: "#34d399", role: "Cousin" },
-    { id: "david", name: "David", initials: "D", color: "#a78bfa", role: "Cousin" },
-    { id: "linden", name: "Linden", initials: "Ln", color: "#fbbf24", role: "VIP Kiddo" },
-    { id: "dangParents", name: "Liz's Parents", initials: "LP", color: "#2dd4bf", role: "Family" },
+    { id: "liz", name: "Elizabeth Dang", initials: "E", color: "#34d399", role: "Cousin" },
+    { id: "david", name: "David Crane", initials: "D", color: "#a78bfa", role: "Cousin" },
+    { id: "linden", name: "Linden Crane", initials: "Ln", color: "#fbbf24", role: "VIP Kiddo" },
+    { id: "dangParents", name: "Elizabeth's Parents", initials: "LP", color: "#2dd4bf", role: "Family" },
     { id: "wilson", name: "Wilson", initials: "W", color: "#f87171", role: "Family" }
   ],
   flights: [
