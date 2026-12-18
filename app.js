@@ -3,7 +3,7 @@
   const STORAGE_KEY = "doan_xmas_2026_checklist_v1";
 
   const state = {
-    activeDayId: "sat-26",
+    activeDayId: "fri-25",
     activeTab: "days",
     selectedParticipant: null,
     expandedEvents: new Set(["sat-xmas"]),
