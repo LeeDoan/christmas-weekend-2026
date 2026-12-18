@@ -238,14 +238,14 @@ html, body {
   background: #d97706;
 }
 
-/* Day Hero Banner */
+/* Day Hero Editorial Header (distinct from activity cards) */
 .day-hero {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 16px;
-  margin-bottom: 14px;
-  backdrop-filter: blur(12px);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 0;
+  padding: 6px 4px 16px;
+  margin-bottom: 16px;
 }
 
 .day-hero-top {
@@ -257,32 +257,35 @@ html, body {
 }
 
 .day-kicker {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--emerald);
+  color: var(--sky);
 }
 
 .weather-chip {
   font-size: 0.72rem;
   color: var(--cream-muted);
   background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
   padding: 4px 10px;
   border-radius: 999px;
 }
 
 .day-theme {
   font-family: var(--font-display);
-  font-size: 1.22rem;
-  font-weight: 700;
+  font-size: 1.42rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   margin-bottom: 6px;
+  color: var(--cream);
 }
 
 .day-summary {
-  font-size: 0.84rem;
-  line-height: 1.48;
-  color: var(--cream-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-muted);
   margin-bottom: 12px;
 }
 
