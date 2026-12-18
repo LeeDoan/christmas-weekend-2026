@@ -10,6 +10,8 @@
     checklist: loadChecklist()
   };
 
+  let nycMap = null;
+
   function loadChecklist() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -249,52 +251,113 @@
     });
   }
 
-  function buildRouteSvg() {
-    const nodes = DATA.routeNodes;
+  function initNycMap() {
+    const mapEl = document.getElementById("nycMap");
+    if (!mapEl) return;
+
+    if (typeof L === "undefined") {
+      const cap = document.getElementById("routeCaption");
+      if (cap) cap.textContent = "Interactive map requires an active connection to load map tiles.";
+      return;
+    }
+
+    if (nycMap) {
+      nycMap.remove();
+      nycMap = null;
+    }
+
+    nycMap = L.map(mapEl, {
+      zoomControl: false,
+      attributionControl: true
+    });
+
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      subdomains: "abcd",
+      maxZoom: 19
+    }).addTo(nycMap);
+
+    const nodes = DATA.routeNodes || [];
+    const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
     const links = [
-      ["airports", "home"],
+      ["lga", "home"],
       ["home", "park"],
+      ["home", "rock"],
       ["home", "tsq"],
       ["tsq", "dimsum"],
-      ["home", "astor"],
-      ["astor", "airports"]
+      ["dimsum", "home"],
+      ["home", "liz"],
+      ["liz", "astor"],
+      ["home", "jfk"],
+      ["liz", "jfk"]
     ];
 
-    const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
-    const linesHtml = links
-      .map(([a, b]) => {
-        const n1 = byId[a];
-        const n2 = byId[b];
-        return `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="rgba(56,189,248,0.35)" stroke-width="2" stroke-dasharray="4 4" />`;
-      })
-      .join("");
+    links.forEach(([a, b]) => {
+      const n1 = byId[a];
+      const n2 = byId[b];
+      if (!n1 || !n2) return;
+      L.polyline(
+        [
+          [n1.lat, n1.lng],
+          [n2.lat, n2.lng]
+        ],
+        {
+          color: "#38bdf8",
+          weight: 2,
+          opacity: 0.5,
+          dashArray: "5, 6"
+        }
+      ).addTo(nycMap);
+    });
 
-    const nodesHtml = nodes
-      .map(
-        (n) => `
-      <g class="route-node" data-days="${n.days.join(", ")}" style="cursor:pointer">
-        <circle cx="${n.x}" cy="${n.y}" r="14" fill="#151f35" stroke="#fbbf24" stroke-width="2" />
-        <circle cx="${n.x}" cy="${n.y}" r="4.5" fill="#34d399" />
-        <text x="${n.x}" y="${n.y + 25}" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700" font-family="Outfit, sans-serif">${n.label}</text>
-        <text x="${n.x}" y="${n.y + 36}" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif">${n.sub}</text>
-      </g>
-    `
-      )
-      .join("");
+    nodes.forEach((n) => {
+      const isAnchor = n.id === "home" || n.id === "liz";
+      const marker = L.circleMarker([n.lat, n.lng], {
+        radius: isAnchor ? 8 : 7,
+        color: "#0e1525",
+        weight: 2,
+        fillColor: n.color || "#34d399",
+        fillOpacity: 0.95
+      }).addTo(nycMap);
 
-    return `
-      <svg viewBox="0 0 360 260" role="img" aria-label="NYC Weekend Neighborhood Route Map">
-        <defs>
-          <radialGradient id="nycGlow" cx="42%" cy="48%" r="55%">
-            <stop offset="0%" stop-color="rgba(52,211,153,0.14)" />
-            <stop offset="100%" stop-color="rgba(14,21,37,0)" />
-          </radialGradient>
-        </defs>
-        <rect x="0" y="0" width="360" height="260" fill="url(#nycGlow)" rx="12" />
-        ${linesHtml}
-        ${nodesHtml}
-      </svg>
-    `;
+      marker.bindPopup(
+        `<div class="map-popup">
+          <div class="map-popup-title">${n.label}</div>
+          <div class="map-popup-sub">${n.sub}</div>
+          <div class="map-popup-days">Active: ${n.days.join(" · ")}</div>
+        </div>`
+      );
+
+      marker.on("click", () => {
+        const cap = document.getElementById("routeCaption");
+        if (cap) cap.textContent = `${n.label} (${n.sub}) · Active on ${n.days.join(", ")}`;
+      });
+    });
+
+    const manhattanCoords = nodes.filter((n) => !n.airport).map((n) => [n.lat, n.lng]);
+    const allCoords = nodes.map((n) => [n.lat, n.lng]);
+    const manhattanBounds = L.latLngBounds(manhattanCoords.length ? manhattanCoords : allCoords);
+    const allBounds = L.latLngBounds(allCoords);
+
+    const fitScope = (scope) => {
+      if (!nycMap) return;
+      if (scope === "all") {
+        nycMap.fitBounds(allBounds, { padding: [24, 24], maxZoom: 13 });
+      } else {
+        nycMap.fitBounds(manhattanBounds, { padding: [28, 28], maxZoom: 14 });
+      }
+    };
+
+    nycMap._fitScope = fitScope;
+    fitScope("manhattan");
+
+    document.querySelectorAll(".map-zoom-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".map-zoom-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        fitScope(btn.dataset.zoom);
+      });
+    });
   }
 
   function renderTimeline() {
@@ -401,10 +464,13 @@
         <div class="graphic-card">
           <div class="card-heading">
             <h2>NYC Neighborhood Route</h2>
-            <span class="card-tag">Interactive Nodes</span>
+            <div class="map-zoom-pills" role="group" aria-label="Map zoom presets">
+              <button type="button" class="map-zoom-btn active" data-zoom="manhattan">Manhattan</button>
+              <button type="button" class="map-zoom-btn" data-zoom="all">All + Airports</button>
+            </div>
           </div>
-          <div class="svg-wrap">${buildRouteSvg()}</div>
-          <p class="route-caption" id="routeCaption">Tap any stop to see which days visit it.</p>
+          <div id="nycMap" class="nyc-map" aria-label="Interactive NYC Weekend Route Map"></div>
+          <p class="route-caption" id="routeCaption">Tap any stop for details &amp; active days.</p>
         </div>
       </div>
     `;
@@ -424,14 +490,7 @@
       });
     });
 
-    container.querySelectorAll(".route-node").forEach((node) => {
-      node.addEventListener("click", () => {
-        const label = node.querySelector("text")?.textContent || "";
-        const days = node.dataset.days;
-        const cap = document.getElementById("routeCaption");
-        if (cap) cap.textContent = `${label} · Active on ${days}`;
-      });
-    });
+    initNycMap();
   }
 
   function renderChecklist() {
@@ -593,6 +652,16 @@
     document.getElementById("timelineView").classList.toggle("hidden", tabName !== "timeline");
     document.getElementById("checklistView").classList.toggle("hidden", tabName !== "checklist");
     renderDateStrip();
+    if (tabName === "timeline" && nycMap) {
+      requestAnimationFrame(() => {
+        nycMap.invalidateSize();
+        const activeZoomBtn = document.querySelector(".map-zoom-btn.active");
+        const scope = activeZoomBtn ? activeZoomBtn.dataset.zoom : "manhattan";
+        if (typeof nycMap._fitScope === "function") {
+          nycMap._fitScope(scope);
+        }
+      });
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 

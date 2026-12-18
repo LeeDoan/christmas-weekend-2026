@@ -665,19 +665,92 @@ html, body {
   color: var(--cream-muted);
 }
 
-/* SVG Graphics */
-.svg-wrap {
+/* Interactive Leaflet NYC Map */
+#nycMap,
+.nyc-map {
   width: 100%;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: rgba(10, 16, 29, 0.65);
+  height: 300px;
+  border-radius: 14px;
   border: 1px solid var(--border-subtle);
-  padding: 8px;
+  background: #0a101d;
+  overflow: hidden;
+  z-index: 1;
 }
-.svg-wrap svg {
-  width: 100%;
-  height: auto;
-  display: block;
+
+.map-zoom-pills {
+  display: inline-flex;
+  background: rgba(10, 16, 29, 0.85);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.map-zoom-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.map-zoom-btn.active {
+  background: var(--cream);
+  color: var(--bg-base);
+}
+
+.nyc-map .leaflet-popup-content-wrapper {
+  background: #131c31;
+  color: var(--cream);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.nyc-map .leaflet-popup-tip {
+  background: #131c31;
+  border: 1px solid var(--border-strong);
+}
+
+.nyc-map .leaflet-popup-close-button {
+  color: var(--text-muted);
+}
+
+.map-popup-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--cream);
+  margin-bottom: 2px;
+}
+
+.map-popup-sub {
+  font-size: 0.74rem;
+  color: var(--cream-muted);
+  margin-bottom: 4px;
+}
+
+.map-popup-days {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+
+.nyc-map .leaflet-control-attribution {
+  background: rgba(14, 21, 37, 0.75) !important;
+  color: var(--text-muted) !important;
+  font-size: 0.6rem !important;
+}
+
+.nyc-map .leaflet-control-attribution a {
+  color: var(--sky) !important;
 }
 
 .route-caption {

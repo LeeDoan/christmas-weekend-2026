@@ -275,7 +275,7 @@ window.ITINERARY_DATA = {
           category: "home",
           title: "Evening Hang & Late Game Night",
           meta: "SAT DEC 26 · 5:00 PM · 301 W 53RD / DANG-CRANE",
-          location: "301 W 53rd or Dang-Crane Residence",
+          location: "301 W 53rd or 53 Lispenard St",
           description: "Afternoon decompression and relaxed evening hang. Grown-up board/card games start once Linden is asleep.",
           participants: ["lee", "ryan", "kathy", "mom", "liz", "david", "linden", "loc", "huong", "wilson"],
           tips: ["Flexible based on Linden's energy & Mom's rest needs"]
@@ -316,7 +316,8 @@ window.ITINERARY_DATA = {
           category: "transit",
           title: "Drop Mom at Liz & David's",
           meta: "SUN DEC 27 · 9:30 AM · DANG-CRANE HOME",
-          location: "Liz & David's Residence",
+          location: "53 Lispenard St, Tribeca",
+          mapsUrl: "https://maps.google.com/?q=53+Lispenard+St,+New+York,+NY+10013",
           description: "Drop-off by 9:30 AM sharp so the group has plenty of buffer to reach Astor Place by 10:30 AM.",
           badge: "Hard Cutoff",
           participants: ["lee", "mom", "liz", "david", "loc", "huong", "wilson"],
@@ -414,12 +415,15 @@ window.ITINERARY_DATA = {
     }
   ],
   routeNodes: [
-    { id: "home", label: "301 W 53rd", sub: "Home Base", x: 110, y: 80, days: ["FRI 25", "SAT 26"] },
-    { id: "park", label: "Central Park", sub: "Bear Walk", x: 205, y: 40, days: ["SAT 26"] },
-    { id: "tsq", label: "Times Square", sub: "RiseNYC", x: 120, y: 145, days: ["SAT 26"] },
-    { id: "dimsum", label: "Mountain House", sub: "Sat Lunch", x: 215, y: 155, days: ["SAT 26"] },
-    { id: "astor", label: "Astor Place", sub: "Blue Man", x: 165, y: 215, days: ["SUN 27"] },
-    { id: "airports", label: "LGA / JFK", sub: "Flights", x: 300, y: 115, days: ["FRI 25", "SUN 27", "MON 28"] }
+    { id: "home", label: "301 W 53rd St", sub: "Home Base · Apt 25K", lat: 40.7644, lng: -73.9849, color: "#fbbf24", airport: false, days: ["FRI 25", "SAT 26", "SUN 27"] },
+    { id: "park", label: "Central Park", sub: "Morning Bear Walk", lat: 40.7681, lng: -73.9819, color: "#34d399", airport: false, days: ["SAT 26"] },
+    { id: "rock", label: "30 Rock & Bryant Park", sub: "Christmas Afternoon Walk", lat: 40.7587, lng: -73.9787, color: "#34d399", airport: false, days: ["FRI 25"] },
+    { id: "tsq", label: "Times Square · RiseNYC", sub: "Sat 1:00 PM Ride", lat: 40.7574, lng: -73.9849, color: "#34d399", airport: false, days: ["SAT 26"] },
+    { id: "dimsum", label: "Szechuan Mountain House", sub: "Sat 2:30 PM Lunch", lat: 40.7606, lng: -73.9892, color: "#f472b6", airport: false, days: ["SAT 26"] },
+    { id: "astor", label: "Astor Place · Blue Man Group", sub: "Sun 11:00 AM Show", lat: 40.7292, lng: -73.9916, color: "#34d399", airport: false, days: ["SUN 27"] },
+    { id: "liz", label: "Liz & David's Place", sub: "53 Lispenard St, Tribeca", lat: 40.7192, lng: -74.0036, color: "#fbbf24", airport: false, days: ["SAT 26", "SUN 27"] },
+    { id: "lga", label: "LGA Airport", sub: "Fri Inbound · Sat Anvi/Scott", lat: 40.7769, lng: -73.8740, color: "#38bdf8", airport: true, days: ["FRI 25", "SAT 26"] },
+    { id: "jfk", label: "JFK Airport", sub: "Sun AMS · Mon Return", lat: 40.6413, lng: -73.7781, color: "#38bdf8", airport: true, days: ["SUN 27", "MON 28"] }
   ],
   checklist: [
     { id: "c1", text: "Check in Mom's Delta flight (GVVL23 · Thu Dec 24)", cat: "Flights", done: false },

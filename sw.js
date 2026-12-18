@@ -1,5 +1,5 @@
-const CACHE_NAME = 'nyc-xmas-2026-v1';
-const PRECACHE_URLS = ['./', './index.html', './styles.css?v=7', './data.js?v=7', './app.js?v=8', './manifest.json'];
+const CACHE_NAME = 'nyc-xmas-2026-v2';
+const PRECACHE_URLS = ['./', './index.html', './styles.css?v=8', './data.js?v=8', './app.js?v=9', './manifest.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -28,22 +28,25 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  const url = new URL(event.request.url);
+  const isMapOrCdn =
+    url.hostname === 'unpkg.com' ||
+    url.hostname.endsWith('.basemaps.cartocdn.com');
+
   event.respondWith(
     fetch(event.request).then(response => {
-      if (response.ok) {
+      if (response.ok || (isMapOrCdn && response.type === 'opaque')) {
         return caches.open(CACHE_NAME).then(cache => {
           cache.put(event.request, response.clone());
           return response;
         });
-      } else {
-        return response;
       }
+      return response;
     }).catch(() => {
       if (event.request.mode === 'navigate') {
         return caches.match('./index.html');
-      } else {
-        return caches.match(event.request);
       }
+      return caches.match(event.request);
     })
   );
 });
