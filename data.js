@@ -319,7 +319,7 @@ window.ITINERARY_DATA = {
       energyBoxes: 3,
       sensoryLevel: "Timed Transitions",
       weatherHint: "39°F · Partly Cloudy",
-      summary: "Morning breakfast with Mom, 9:30 AM hand-off for Blue Man Group, then Lee & Ryan head to JFK for Amsterdam.",
+      summary: "Morning breakfast at home with Mom (skipping Blue Man Group for a quiet Sunday at 301 W 53rd), while the Dang-Crane crew sees Blue Man Group and Lee & Ryan head to JFK for Amsterdam.",
       events: [
         {
           id: "sun-breakfast",
@@ -327,27 +327,27 @@ window.ITINERARY_DATA = {
           endTime: "9:15 AM",
           durationMins: 60,
           category: "dining",
-          title: "Morning Breakfast with Mom",
-          meta: "SUN DEC 27 · 8:15 AM · MIDTOWN WEST",
-          location: "Home or Neighborhood Cafe",
-          description: "Unhurried breakfast together before heading to Liz & David's. (Liz's group is skipping group breakfast to keep morning calm.)",
+          title: "Morning Breakfast at Home",
+          meta: "SUN DEC 27 · 8:15 AM · 301 W 53RD",
+          location: "301 W 53rd St, Apt 25K",
+          description: "Unhurried breakfast together at home before a relaxed Sunday in.",
           participants: ["lee", "ryan", "kathy", "mom"],
-          tips: ["Pack Mom's overnight bag if she's staying at Liz's Sunday night ahead of Mon 9 AM flight"]
+          tips: ["Mom is staying at 301 W 53rd today instead of Blue Man Group"]
         },
         {
-          id: "sun-dropoff",
-          time: "9:30 AM",
-          endTime: "10:15 AM",
-          durationMins: 45,
-          category: "transit",
-          title: "Drop Mom at Liz & David's",
-          meta: "SUN DEC 27 · 9:30 AM · DANG-CRANE HOME",
-          location: "53 Lispenard St, Tribeca",
-          mapsUrl: "https://maps.google.com/?q=53+Lispenard+St,+New+York,+NY+10013",
-          description: "Drop-off by 9:30 AM sharp so the group has plenty of buffer to reach Astor Place by 10:30 AM.",
-          badge: "Hard Cutoff",
-          participants: ["lee", "mom", "liz", "david", "loc", "huong", "wilson"],
-          tips: ["Target arrival at Liz & David's: 9:30 AM"]
+          id: "sun-mom-rest",
+          time: "10:00 AM",
+          endTime: "1:00 PM",
+          durationMins: 180,
+          category: "home",
+          title: "Mom's Quiet Sunday at Home",
+          meta: "SUN DEC 27 · 10:00 AM · APT 25K",
+          location: "301 W 53rd St, Apt 25K",
+          mapsUrl: "https://maps.google.com/?q=301+W+53rd+St,+New+York,+NY+10019",
+          description: "Relaxing, unhurried Sunday at the apartment with Kathy and Bearacles while the Dang-Crane group is at Blue Man Group.",
+          badge: "Cozy Day In",
+          participants: ["mom", "kathy", "bear"],
+          tips: ["Keep things calm and restful ahead of Monday's 9:10 AM flight"]
         },
         {
           id: "sun-bluemangroup",
@@ -361,9 +361,9 @@ window.ITINERARY_DATA = {
           meta: "SUN DEC 27 · 11:00 AM · ASTOR PLACE",
           location: "Astor Place Theatre · 434 Lafayette St",
           mapsUrl: "https://maps.google.com/?q=Astor+Place+Theatre+434+Lafayette+St,+New+York,+NY",
-          description: "Matinee show with David, Liz, Wilson, and Liz's parents. Mom's seat is right next to David & Liz in Orchestra Row S.",
+          description: "Matinee show with David, Liz, Wilson, Loc, and Huong in Orchestra Row S. (Mom is staying home at 301 W 53rd to rest.)",
           badge: "Orch · Row S",
-          participants: ["mom", "liz", "david", "loc", "huong", "wilson"],
+          participants: ["liz", "david", "loc", "huong", "wilson"],
           tips: ["Arrive by 10:30 AM for seating", "Orchestra Section, Row S confirmed by David"]
         },
         {
@@ -420,9 +420,9 @@ window.ITINERARY_DATA = {
           category: "transit",
           title: "Morning Airport Departure Prep",
           meta: "MON DEC 28 · 7:00 AM · TO JFK TERM 4",
-          location: "53 Lispenard St → JFK Term 4",
+          location: "301 W 53rd St → JFK Term 4",
           mapsUrl: "https://maps.google.com/?q=JFK+Terminal+4,+Queens,+NY",
-          description: "Kim Chi Ton can head to 53 Lispenard St beforehand or travel directly with Huong Ton & Loc Dang to JFK Terminal 4. Carry-on only.",
+          description: "Kim Chi Ton heads to JFK Terminal 4 from 301 W 53rd to meet Huong Ton & Loc Dang before their 9:10 AM flight. Carry-on only.",
           participants: ["mom", "loc", "huong"],
           tips: ["Carry-on only — no checked bag drop needed", "Arrive at JFK Terminal 4 by ~7:45 AM"]
         },
@@ -469,6 +469,6 @@ window.ITINERARY_DATA = {
     { id: "c5", text: "Book RiseNYC timed tickets for Sat Dec 26 (1:00 PM)", cat: "Tickets", done: false },
     { id: "c6", text: "Reserve Szechuan Mountain House (353 W 46th St) for Sat Dec 26 (2:30 PM)", cat: "Dining", done: false },
     { id: "c7", text: "Confirm Bearacles care plan for Sun Dec 27 departure", cat: "Bear", done: false },
-    { id: "c8", text: "Confirm Mom's Sunday morning drop-off (9:30 AM at Liz & David's)", cat: "Logistics", done: false }
+    { id: "c8", text: "Coordinate Mom's Mon Dec 28 morning ride from 301 W 53rd to JFK Term 4", cat: "Logistics", done: false }
   ]
 };
